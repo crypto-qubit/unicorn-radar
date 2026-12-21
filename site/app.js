@@ -16,8 +16,22 @@ async function load(path, fallback) {
 }
 
 /* ---------- tabs ---------- */
+// In-page links switch views in JS, so tabs also work in viewers that
+// refuse to follow links (file previews, mail clients).
+let current = location.hash || "#feed";
+const hashNow = () => current.slice(1);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  current = a.getAttribute("href");
+  try { history.replaceState(null, "", current); } catch {}
+  showTab();
+});
+window.addEventListener("hashchange", () => { current = location.hash || "#feed"; showTab(); });
+
 function showTab() {
-  const name = (location.hash || "#feed").slice(1);
+  const name = hashNow() || "feed";
   const isPick = name.startsWith("pick-") || name === "picks";
   const valid = ["method", "angels"].includes(name) ? name : "feed";
   document.querySelectorAll(".tab").forEach((t) => (t.hidden = t.id !== "tab-" + valid));
@@ -27,7 +41,6 @@ function showTab() {
   if (isPick) document.getElementById("picks")?.scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", showTab);
 
 /* ---------- founders ---------- */
 // Founder background signals from the thesis. Filled by hand in picks.json.
@@ -115,7 +128,7 @@ function renderPicks(picks) {
 function renderPick() {
   const box = $("#picks");
   if (!sortedPicks.length) { box.innerHTML = `<p class="empty">First pick coming soon.</p>`; return; }
-  let i = sortedPicks.findIndex((p) => "pick-" + p.number === location.hash.slice(1));
+  let i = sortedPicks.findIndex((p) => "pick-" + p.number === hashNow());
   if (i < 0) i = 0;
   const p = sortedPicks[i];
   const sc = score(p);
