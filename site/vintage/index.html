@@ -44,6 +44,13 @@
     .fdr li { margin: 3px 0; }
     .fdr .tag { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; margin-right: 6px; }
     .fdr.unknown { color: var(--muted); font-size: 14px; }
+    .yr { margin: 12px 0 0; }
+    .yr figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .yr svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .yr text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+    .yr text.v { fill: var(--ink); font-size: 11.5px; font-weight: 700; }
+    .yr text.v.low { fill: #ff6b8b; }
+    .yr text.avg { fill: var(--muted); font-size: 10.5px; }
     .sources { font-size: 13px; color: var(--muted); margin: 10px 0 0; padding-left: 18px; }
     @media (max-width: 720px) {
       .look li { grid-template-columns: 28px 1fr 84px; }
@@ -65,6 +72,18 @@
       .sources { font-size: 10.5px; }
       .foot { display: none; }
       .bottom { font-size: 11.5px; padding: 5px 10px; margin: 6px 0 2px; }
+      .yr { margin-top: 6px; } .yr figcaption { font-size: 10.5px; margin-bottom: 2px; }
+      .yr svg { max-height: 92px; }
+      .top .wrap { padding-top: 6px; padding-bottom: 6px; }
+      .logo { font-size: 22px; } h1 { font-size: 17px; } .tagline { font-size: 11px; margin: 0; }
+      .print-link { margin: 4px auto 2px; font-size: 11px; }
+      .lede { display: none; }
+      .title { margin: 2px 0 2px !important; }
+      .look li { padding: 3px 0; }
+      .look .what span { display: inline; margin-left: 6px; }
+      .look .what b { display: inline; }
+      .panel { margin-top: 6px; padding: 8px 12px; }
+      .sub { margin-bottom: 4px; }
       body { min-height: 0; }
       .angels3 { grid-template-columns: repeat(3, 1fr) !important; }
       .look li { grid-template-columns: 26px 1fr 200px 82px !important; }
@@ -102,6 +121,10 @@
       <h2>Logistic regression on early-stage rounds</h2>
       <p class="sub">Question: after a company's first Pre-Seed, Seed or SAFE round, does it raise again within 24 months?</p>
       <ul class="facts" id="facts"></ul>
+      <figure class="yr">
+        <figcaption>Share of companies that raised again within 24 months, by year of first round</figcaption>
+        <div id="byYear"></div>
+      </figure>
     </section>
 
     <section class="panel">
@@ -137,6 +160,6 @@
     <span>Same data, deal-sourcing view: <a href="../?all">company radar</a></span>
   </footer>
 
-  <script src="vintage.js?v=v4"></script>
+  <script src="vintage.js?v=v5"></script>
 </body>
 </html>

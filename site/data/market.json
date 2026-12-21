@@ -1,7 +1,54 @@
 {
- "n": 1864,
- "base_rate": 0.39,
+ "n": 2857,
+ "base_rate": 0.333,
  "window_months": 24,
+ "by_year": [
+  {
+   "year": "2015",
+   "n": 336,
+   "rate": 0.3512
+  },
+  {
+   "year": "2016",
+   "n": 319,
+   "rate": 0.2915
+  },
+  {
+   "year": "2017",
+   "n": 299,
+   "rate": 0.3645
+  },
+  {
+   "year": "2018",
+   "n": 359,
+   "rate": 0.3064
+  },
+  {
+   "year": "2019",
+   "n": 309,
+   "rate": 0.343
+  },
+  {
+   "year": "2020",
+   "n": 293,
+   "rate": 0.3993
+  },
+  {
+   "year": "2021",
+   "n": 351,
+   "rate": 0.4103
+  },
+  {
+   "year": "2022",
+   "n": 355,
+   "rate": 0.2592
+  },
+  {
+   "year": "2023",
+   "n": 236,
+   "rate": 0.2585
+  }
+ ],
  "source": "Startup Nation Central (Finder), Pre-Seed/Seed/SAFE rounds 2015 to 03/2024",
  "drivers": [
   {

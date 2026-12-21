@@ -26,13 +26,37 @@ const LOOK_FOR = {
 };
 
 function facts(m) {
-  const [y22, y23] = m.squeeze || [];
-  const lower = (d) => Math.round((1 - d.odds_ratio) * 100);
+  const ys = m.by_year || [];
+  const peak = ys.reduce((a, y) => (y.rate > (a?.rate ?? -1) ? y : a), null);
+  const last = ys[ys.length - 1];
   $("#facts").innerHTML = [
-    `<li><b>${m.n.toLocaleString("en-US")}</b> companies</li>`,
+    `<li><b>${m.n.toLocaleString("en-US")}</b> companies, ${ys.length ? `${ys[0].year}–${last.year}` : ""}</li>`,
     `<li><b>${Math.round(m.base_rate * 100)}%</b> raised again within ${m.window_months} months</li>`,
-    y22 && y23 ? `<li>2022–23 cohorts: <b>${lower(y22)}–${lower(y23)}%</b> lower odds than 2015</li>` : "",
+    peak && last ? `<li>From <b>${Math.round(peak.rate * 100)}%</b> (${peak.year}) to <b>${Math.round(last.rate * 100)}%</b> (${last.year})</li>` : "",
   ].join("");
+  byYear(m);
+}
+
+// Bar chart: raw follow-on rate per cohort year, with the overall average.
+function byYear(m) {
+  const ys = m.by_year || [];
+  if (!ys.length) return;
+  const W = 640, H = 150, top = 18, bottom = 20, gap = 10;
+  const max = 0.5, bw = (W - gap * (ys.length - 1)) / ys.length;
+  const y = (v) => top + (H - top - bottom) * (1 - v / max);
+  const avgY = y(m.base_rate);
+  const bars = ys.map((d, i) => {
+    const x = i * (bw + gap), low = d.rate < m.base_rate - 0.05;
+    return `<rect x="${x}" y="${y(d.rate)}" width="${bw}" height="${H - bottom - y(d.rate)}" rx="3"
+        fill="${low ? "#ff6b8b" : "var(--accent)"}" fill-opacity="${low ? 0.85 : 0.8}"/>
+      <text class="v${low ? " low" : ""}" x="${x + bw / 2}" y="${y(d.rate) - 5}" text-anchor="middle">${Math.round(d.rate * 100)}%</text>
+      <text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle">${d.year}</text>`;
+  }).join("");
+  $("#byYear").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Follow-on rate by year of first round">
+      ${bars}
+      <line x1="0" x2="${W}" y1="${avgY}" y2="${avgY}" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="4 4"/>
+      <text class="avg" x="${W}" y="${avgY - 4}" text-anchor="end">avg ${Math.round(m.base_rate * 100)}%</text>
+    </svg>`;
 }
 
 function lookFor(m) {

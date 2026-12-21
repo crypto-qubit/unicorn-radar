@@ -35,7 +35,11 @@ def main() -> None:
             tables[name] = {r[""]: r for r in csv.DictReader(f)}
     up = [row(tables, *c) for c in CANDIDATES]
     up = sorted([r for r in up if r["odds_ratio"] > 1 and r["p"] < 0.05], key=lambda r: r["p"])[:TOP]
-    out = {"n": 1864, "base_rate": 0.39, "window_months": 24,
+    with (ROOT / "reports" / "followon_by_year.csv").open(encoding="utf-8") as f:
+        by_year = [{"year": r["round_year"], "n": int(r["n"]), "rate": float(r["rate"])} for r in csv.DictReader(f)]
+    n = sum(y["n"] for y in by_year)
+    out = {"n": n, "base_rate": round(sum(y["n"] * y["rate"] for y in by_year) / n, 3), "window_months": 24,
+           "by_year": by_year,
            "source": "Startup Nation Central (Finder), Pre-Seed/Seed/SAFE rounds 2015 to 03/2024",
            "drivers": up,
            "squeeze": [row(tables, *s) for s in SQUEEZE]}

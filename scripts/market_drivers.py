@@ -5,7 +5,8 @@ Same sample and outcome as train_history.py (first Pre-Seed/Seed/SAFE round from
 view, not a sourcing model: investor features are fine here.
 
     PYTHONPATH=src .venv/bin/python scripts/market_drivers.py
-Writes reports/coefficients_market.csv (aggregates only).
+Writes reports/coefficients_market.csv and reports/followon_by_year.csv
+(aggregates only).
 """
 import sys
 from pathlib import Path
@@ -49,6 +50,10 @@ def main() -> None:
     out = pd.DataFrame({"coef": m.params, "odds_ratio": np.exp(m.params),
                         "or_lo": np.exp(ci[0]), "or_hi": np.exp(ci[1]), "p_value": m.pvalues})
     out.to_csv(ROOT / "reports" / "coefficients_market.csv")
+    # Raw follow-on rate by year of the first round. 2024 is left out: only
+    # Q1 rounds have a full 24 months of follow-up.
+    yr = d[d["round_year"] < "2024"].groupby("round_year")["progressed"].agg(n="size", rate="mean")
+    yr.round(4).to_csv(ROOT / "reports" / "followon_by_year.csv")
     print(f"n={len(d)}, progressed {d['progressed'].mean():.1%}")
     print(out.loc[num].sort_values("p_value").round(4))
 
