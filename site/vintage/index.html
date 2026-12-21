@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Israeli Early-Stage Market Brief · Unicorn Radar</title>
+  <meta name="description" content="Follow-on odds, track records and new company formation in Israeli early-stage tech.">
+  <link rel="stylesheet" href="../style.css?v=v1">
+  <style>
+    .brief { max-width: 860px; }
+    .brief h2 { margin: 26px 0 4px; font-size: 20px; }
+    .brief .kicker { font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: var(--accent); margin: 0; }
+    .lede { font-size: 17px; color: var(--muted); margin: 6px 0 18px; max-width: 720px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 8px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .kpi b { display: block; font-family: var(--mono); font-size: 26px; color: var(--accent); }
+    .kpi span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-top: 12px; }
+    .take { margin: 10px 0 0; padding-left: 18px; }
+    .take li { margin: 4px 0; }
+    .drv { display: grid; grid-template-columns: 230px 1fr 92px; gap: 12px; align-items: center; padding: 5px 0; font-size: 14.5px; }
+    .drv svg { width: 100%; height: 22px; display: block; }
+    .drv .or { font-family: var(--mono); font-weight: 700; text-align: end; white-space: nowrap; }
+    .drv .or.up { color: var(--hi); } .drv .or.down { color: #ff6b8b; }
+    .drv.axis { font-size: 11.5px; color: var(--muted); padding: 0 0 2px; }
+    .drv.axis .ticks { display: flex; justify-content: space-between; }
+    table.tr { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.tr th { text-align: start; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    table.tr td { padding: 8px; border-bottom: 1px solid var(--line); }
+    table.tr td.num { font-family: var(--mono); }
+    .bars .row { display: grid; grid-template-columns: 170px 1fr 40px; gap: 10px; align-items: center; font-size: 14px; padding: 3px 0; }
+    .bars .track { height: 10px; background: var(--skip-bg); border-radius: 999px; overflow: hidden; }
+    .bars .fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+    .bars .n { font-family: var(--mono); text-align: end; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+    .sources { font-size: 13px; color: var(--muted); }
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .two { grid-template-columns: 1fr; }
+      .drv { grid-template-columns: 1fr 84px; } .drv svg { grid-column: 1 / -1; grid-row: 2; }
+      .drv.axis { display: none; }
+      .bars .row { grid-template-columns: 120px 1fr 32px; }
+    }
+    @media print {
+      html { font-size: 12px; }
+      .brief { max-width: none; }
+      .brief h2 { margin: 12px 0 2px; font-size: 15px; }
+      .lede { font-size: 13px; margin: 4px 0 8px; }
+      .kpi { padding: 8px 10px; } .kpi b { font-size: 19px; } .kpi span { font-size: 10.5px; }
+      .panel { padding: 10px 14px; margin-top: 6px; break-inside: avoid; }
+      .drv { font-size: 11.5px; padding: 2px 0; grid-template-columns: 200px 1fr 80px; } .drv svg { height: 16px; }
+      .take { font-size: 11.5px; } .take li { margin: 1px 0; }
+      table.tr { font-size: 11.5px; } table.tr td { padding: 4px 6px; } table.tr th { padding: 3px 6px; font-size: 10.5px; }
+      .bars .row { font-size: 11px; padding: 1px 0; grid-template-columns: 140px 1fr 30px; } .bars .track { height: 7px; }
+      .note, .sources { font-size: 10.5px; margin-top: 4px; }
+      .sources-block, .foot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◎</span>
+        <div>
+          <h1>Unicorn Radar</h1>
+          <p class="tagline">Israeli early-stage market brief · <span id="asof"></span></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <p class="print-only print-link wrap">Live version: <a href="https://crypto-qubit.github.io/unicorn-radar/vintage/">crypto-qubit.github.io/unicorn-radar/vintage</a></p>
+  <main class="wrap brief">
+    <p class="kicker">Market brief</p>
+    <h2 style="margin-top:4px;font-size:26px">The early-stage funding squeeze, in numbers</h2>
+    <p class="lede">What moves an Israeli company from its first round to its next, which investors' portfolios keep raising, and how many new tech companies are being formed right now.</p>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="panel">
+      <p class="kicker">1 · Follow-on odds</p>
+      <h2>What moves the odds of a next round within 24 months</h2>
+      <div id="drivers"></div>
+      <ul class="take" id="takeaways"></ul>
+    </section>
+
+    <div class="two">
+      <section class="panel">
+        <p class="kicker">2 · Track record</p>
+        <h2>Investors whose companies raise again</h2>
+        <table class="tr"><thead><tr><th>Investor</th><th>Raised again</th><th>vs avg</th></tr></thead><tbody id="track"></tbody></table>
+        <p class="note">Adjusted for sample size, as in manager selection: 2 of 2 should not beat 10 of 13.</p>
+      </section>
+      <section class="panel">
+        <p class="kicker">3 · New supply (live)</p>
+        <h2 id="supplyTitle">New tech companies, last 30 days</h2>
+        <div class="bars" id="supply"></div>
+        <p class="note" id="supplyNote"></p>
+      </section>
+    </div>
+
+    <section class="sources-block">
+      <h2>Method &amp; sources</h2>
+      <ul class="sources">
+        <li>Logistic GLM on Startup Nation Central (Finder) rounds, 2015 to 03/2024. Only significant effects (p&lt;0.05) shown; dot = estimate, line = 95% CI.</li>
+        <li>Israeli Companies Registrar (data.gov.il), refreshed daily by an automated pipeline.</li>
+        <li>Aggregates only. Built end to end with AI tools: data pipeline, model, this page.</li>
+        <li>Same pipeline, deal-sourcing view: <a href="../?all">company radar</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span id="updated"></span>
+    <span>Sources: Finder (Startup Nation Central) · <a href="https://data.gov.il/dataset/ica_companies" rel="noopener">Companies Registrar</a></span>
+  </footer>
+
+  <script src="vintage.js?v=v1"></script>
+</body>
+</html>
