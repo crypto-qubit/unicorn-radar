@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="nojs">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What predicts a next round · Israeli early-stage model</title>
-  <meta name="description" content="A logistic model on Israeli early-stage rounds: what to look for, and the angels I follow.">
-  <link rel="stylesheet" href="../style.css?v=v6">
+  <title>What predicts an Israeli startup's exit?</title>
+  <meta name="description" content="A logistic model of Israeli startup exits: the signals in a company's first 3 years that predict an M&A or IPO.">
+  <link rel="stylesheet" href="../style.css?v=x1">
   <style>
     .brief { max-width: 860px; }
     .kicker { font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: var(--accent); margin: 0; }
@@ -17,77 +17,50 @@
     .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; max-width: 720px; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; margin: 4px 0 0; padding: 0; list-style: none; }
     .facts b { font-family: var(--mono); color: var(--accent); }
-    .look { list-style: none; margin: 0; padding: 0; }
-    .look li { display: grid; grid-template-columns: 34px 1fr 220px 96px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
-    .look li:first-child { border-top: none; }
-    .look .n { font-family: var(--mono); color: var(--accent); font-size: 18px; }
-    .look .what b { display: block; font-size: 15.5px; }
-    .look .what span { color: var(--muted); font-size: 12.5px; }
-    .look svg { width: 100%; height: 22px; display: block; }
-    .look .x { font-family: var(--mono); font-weight: 700; color: var(--hi); text-align: end; white-space: nowrap; }
-    .angels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .ang { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: rgba(6,10,26,.35); }
-    .ang h3 { margin: 0; font-size: 16px; }
-    .ang .sec { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
-    .ang .ast { font-size: 13.5px; margin: 0; }
-    .ang .ast b { font-family: var(--mono); color: var(--accent); }
-    .ang .links { font-size: 12.5px; margin: 8px 0 0; }
     .bottom { border-left: 3px solid var(--accent); padding: 8px 14px; margin: 10px 0 4px; background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: 15px; max-width: 780px; }
-    .co { margin-top: 14px; }
-    .co h3 { margin: 0; font-size: 22px; }
-    .co .line { margin: 4px 0 2px; font-size: 15.5px; }
-    .co .meta { color: var(--muted); font-size: 12.5px; }
-    .fdr { border-top: 1px solid var(--line); padding: 12px 0 2px; margin-top: 12px; }
-    .fdr .who { font-size: 16px; font-weight: 700; }
-    .fdr .who span { color: var(--muted); font-weight: 400; font-size: 14px; }
-    .fdr ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
-    .fdr li { margin: 3px 0; }
-    .fdr .tag { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; margin-right: 6px; }
-    .fdr.unknown { color: var(--muted); font-size: 14px; }
-    .yr { margin: 12px 0 0; }
-    .yr figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .yr svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .yr text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
-    .yr text.v { fill: var(--ink); font-size: 11.5px; font-weight: 700; }
-    .yr text.v.low { fill: #ff6b8b; }
-    .yr text.avg { fill: var(--muted); font-size: 10.5px; }
+    .sgl { list-style: none; margin: 0; padding: 0; }
+    .sgl li { display: grid; grid-template-columns: 1fr 260px 120px; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+    .sgl li:first-child { border-top: none; }
+    .sgl .what b { display: block; font-size: 15.5px; }
+    .sgl .what span { color: var(--muted); font-size: 12.5px; }
+    .sgl svg { width: 100%; height: 30px; display: block; }
+    .sgl .x { font-family: var(--mono); text-align: end; white-space: nowrap; font-size: 13px; color: var(--muted); }
+    .sgl .x b { color: var(--hi); font-size: 15px; display: block; }
+    .legend { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 5px 0 12px; vertical-align: -1px; }
+    .sec svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .sec text { font-size: 12.5px; fill: var(--ink); }
+    .sec text.v { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
+    .sec text.avg { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
     .sources { font-size: 13px; color: var(--muted); margin: 10px 0 0; padding-left: 18px; }
     @media (max-width: 720px) {
-      .look li { grid-template-columns: 28px 1fr 84px; }
-      .look svg { grid-column: 2 / -1; grid-row: 2; }
-      .angels3 { grid-template-columns: 1fr; }
+      .sgl li { grid-template-columns: 1fr 96px; }
+      .sgl svg { grid-column: 1 / -1; grid-row: 2; }
     }
     @media print {
       html { font-size: 12px; }
+      body { min-height: 0; }
       .brief { max-width: none; }
-      .title { font-size: 21px !important; }
-      .lede { font-size: 13px; }
-      .brief h2 { font-size: 15px; margin: 2px 0 4px; }
-      .panel { padding: 10px 14px; margin-top: 8px; break-inside: avoid; }
-      .sub, .facts { font-size: 11.5px; margin-bottom: 6px; }
-      .look li { padding: 5px 0; grid-template-columns: 26px 1fr 200px 82px; }
-      .look .what b { font-size: 12.5px; } .look .what span { font-size: 10.5px; }
-      .look .n { font-size: 14px; } .look svg { height: 16px; } .look .x { font-size: 12px; }
-      .ang { padding: 8px 10px; } .ang h3 { font-size: 13px; } .ang .ast, .ang .sec, .ang .links { font-size: 10.5px; }
-      .sources { font-size: 10.5px; }
-      .foot { display: none; }
-      .bottom { font-size: 11.5px; padding: 5px 10px; margin: 6px 0 2px; }
-      .yr { margin-top: 6px; } .yr figcaption { font-size: 10.5px; margin-bottom: 2px; }
-      .yr svg { max-height: 92px; }
       .top .wrap { padding-top: 6px; padding-bottom: 6px; }
       .logo { font-size: 22px; } h1 { font-size: 17px; } .tagline { font-size: 11px; margin: 0; }
       .print-link { margin: 4px auto 2px; font-size: 11px; }
-      .lede { display: none; }
-      .title { margin: 2px 0 2px !important; }
-      .look li { padding: 3px 0; }
-      .look .what span { display: inline; margin-left: 6px; }
-      .look .what b { display: inline; }
-      .panel { margin-top: 6px; padding: 8px 12px; }
-      .sub { margin-bottom: 4px; }
-      body { min-height: 0; }
-      .angels3 { grid-template-columns: repeat(3, 1fr) !important; }
-      .look li { grid-template-columns: 26px 1fr 200px 82px !important; }
-      .look svg { grid-column: auto !important; grid-row: auto !important; }
+      .title { font-size: 21px !important; margin: 2px 0 4px !important; }
+      .lede { font-size: 12.5px; }
+      .brief h2 { font-size: 15px; margin: 2px 0 4px; }
+      .panel { padding: 9px 13px; margin-top: 7px; break-inside: avoid; }
+      .sub, .facts { font-size: 11.5px; margin-bottom: 5px; }
+      .bottom { font-size: 11.5px; padding: 5px 10px; margin: 6px 0 2px; }
+      .sgl li { padding: 4px 0; grid-template-columns: 1fr 230px 100px !important; }
+      .sgl svg { grid-column: auto !important; grid-row: auto !important; height: 24px; }
+      .sgl .what b { font-size: 12.5px; } .sgl .what span { font-size: 10.5px; }
+      .sgl .x { font-size: 10.5px; } .sgl .x b { font-size: 12px; }
+      .legend { font-size: 10.5px; }
+      .sources { font-size: 10.5px; }
+      .foot { display: none; }
+      .sgl li { padding: 2px 0; } .sgl svg { height: 20px; }
+      .facts { gap: 4px 18px; }
+      .sec svg { max-height: 190px; width: auto; max-width: 100%; }
+      .legend { margin-top: 2px; }
     }
   </style>
 </head>
@@ -98,68 +71,51 @@
         <span class="logo" aria-hidden="true">◎</span>
         <div>
           <h1>Unicorn Radar</h1>
-          <p class="tagline">Israeli early-stage research · <span id="asof"></span></p>
+          <p class="tagline">Israeli startup exit research · <span id="asof"></span></p>
         </div>
       </div>
-      <nav class="tabs" role="tablist">
-        <a href="#research" role="tab" data-tab="research">Research</a>
-        <a href="#companies" role="tab" data-tab="companies">Companies to check</a>
-      </nav>
     </div>
   </header>
 
   <p class="print-only print-link wrap">Live version: <a href="https://crypto-qubit.github.io/unicorn-radar/vintage/">crypto-qubit.github.io/unicorn-radar/vintage</a></p>
   <main class="wrap brief">
-   <section id="tab-research" class="tab">
-    <h2 class="title">What predicts an Israeli startup's next round?</h2>
-    <p class="lede">I built a logistic regression model on Israeli early-stage funding data. Below: what it says to look for, and the angels I follow as an early signal.</p>
+    <h2 class="title">What predicts an Israeli startup's exit?</h2>
+    <p class="lede">My thesis (University of Haifa) was a logistic regression model of startup exits on Startup Nation Central's Finder data. I rebuilt it to use only what is known in a company's first 3 years, the way an investor sees it at the time.</p>
 
-    <p class="bottom"><b>Bottom line:</b> timing sets the baseline: only 26% of 2022–23 cohorts raised again, vs 41% in 2021. Within any year, the first round itself predicts the next one: $1M+, 3+ investors, a US investor, a named lead, or an accelerator before raising.</p>
+    <p class="bottom" id="bottom"><b>Bottom line:</b> exits follow early funding momentum and sector. Companies that reached a Series A or raised $5M+ in their first 3 years exited 2.5× as often (33% vs 13%). Defense and retail platforms exited at 28%; industrial tech at 9%.</p>
 
     <section class="panel">
       <p class="kicker">1 · The model</p>
-      <h2>Logistic regression on early-stage rounds</h2>
-      <p class="sub">Question: after a company's first Pre-Seed, Seed or SAFE round, does it raise again within 24 months?</p>
+      <h2>Logistic regression on startup exits</h2>
+      <p class="sub">Question: from a company's first 3 years (funding, investors, sector, business model), will it reach an exit by M&amp;A or IPO?</p>
       <ul class="facts" id="facts"></ul>
-      <figure class="yr">
-        <figcaption>Share of companies that raised again within 24 months, by year of first round</figcaption>
-        <div id="byYear"></div>
-      </figure>
     </section>
 
     <section class="panel">
-      <p class="kicker">2 · What the model says to look for</p>
-      <h2>Five signals in a first round that raise the odds of a next one</h2>
-      <p class="sub">Ranked by statistical significance (all p&lt;0.05). Each multiplies the odds of a next round, with the others held fixed.</p>
-      <ol class="look" id="look"></ol>
+      <p class="kicker">2 · Signals in the first 3 years</p>
+      <h2>Five signals that predict an exit</h2>
+      <p class="sub">Exit rate of companies with each signal vs without it. The signals overlap: together they measure early funding momentum.</p>
+      <ol class="sgl" id="sgl"></ol>
+      <p class="legend"><i style="background:var(--accent)"></i>with the signal<i style="background:rgba(160,170,200,.45)"></i>without</p>
     </section>
 
-    <section class="panel">
-      <p class="kicker">3 · Angels I follow</p>
-      <h2>Angels whose companies keep raising</h2>
-      <p class="sub" id="angelsSub"></p>
-      <div class="angels3" id="angels"></div>
+    <section class="panel sec">
+      <p class="kicker">3 · Sector</p>
+      <h2>Exit rate by sector</h2>
+      <p class="sub">Sector holds up in the model after controlling for funding and founding year.</p>
+      <div id="sectors"></div>
     </section>
 
     <ul class="sources">
-      <li>Data: Startup Nation Central (Finder), Israeli rounds 2015 to 03/2024. Aggregates only; code is open.</li>
-      <li>Angel rates are adjusted for sample size, so 2 of 2 does not beat 10 of 13.</li>
+      <li>Data: Startup Nation Central (Finder). Israeli tech companies founded 2005–2014, so each has had 10+ years to exit. Aggregates only; the code is open.</li>
+      <li>Companies that closed are under-represented in Finder, so exit rates are upper bounds; the comparisons are the point.</li>
     </ul>
-   </section>
-
-   <section id="tab-companies" class="tab" hidden>
-    <h2 class="title">Two companies I'd check</h2>
-    <p class="lede">New Israeli tech companies from the Companies Registrar, before any announced round. What makes them worth a call is the founders.</p>
-    <div id="companies"></div>
-    <p class="sub" style="margin-top:12px">When they raise, the model above says what to look for: round size, syndicate, a US investor, a named lead, and whether one of the angels I follow joins.</p>
-   </section>
   </main>
 
   <footer class="wrap foot">
     <span id="updated"></span>
-    <span>Same data, deal-sourcing view: <a href="../?all">company radar</a></span>
   </footer>
 
-  <script src="vintage.js?v=v6"></script>
+  <script src="vintage.js?v=x1"></script>
 </body>
 </html>

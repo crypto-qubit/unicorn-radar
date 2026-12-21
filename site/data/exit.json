@@ -1,0 +1,111 @@
+{
+ "n": 1908,
+ "exits": 292,
+ "exit_rate": 0.1530398322851153,
+ "cv_auc": 0.6691041214566662,
+ "top20_exit_rate": 0.2486910994764398,
+ "founded": [
+  2005,
+  2014
+ ],
+ "window_years": 3,
+ "signals": [
+  {
+   "key": "reached_a",
+   "label": "Reached a Series A",
+   "with": 0.3287671232876712,
+   "without": 0.13025458851391356,
+   "n_with": 219,
+   "p": 2.5648186301113267e-12
+  },
+  {
+   "key": "raised_5m",
+   "label": "Raised $5M or more",
+   "with": 0.32786885245901637,
+   "without": 0.1344927536231884,
+   "n_with": 183,
+   "p": 4.0061213791075627e-10
+  },
+  {
+   "key": "round_1m",
+   "label": "A round of $1M or more",
+   "with": 0.26436781609195403,
+   "without": 0.1282051282051282,
+   "n_with": 348,
+   "p": 1.822819936385094e-09
+  },
+  {
+   "key": "us_investor",
+   "label": "A US investor on the cap table",
+   "with": 0.2672811059907834,
+   "without": 0.13837965700768776,
+   "n_with": 217,
+   "p": 3.202124413975063e-06
+  },
+  {
+   "key": "investors_3plus",
+   "label": "3 or more investors",
+   "with": 0.26540284360189575,
+   "without": 0.1390689451974072,
+   "n_with": 211,
+   "p": 6.4929890493607826e-06
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "Aerospace, Defense & HLS",
+   "n": 71,
+   "rate": 0.28169014084507044
+  },
+  {
+   "sector": "Retail Platforms",
+   "n": 43,
+   "rate": 0.27906976744186046
+  },
+  {
+   "sector": "Automotive & Mobility Technologies",
+   "n": 64,
+   "rate": 0.234375
+  },
+  {
+   "sector": "Energy Tech",
+   "n": 77,
+   "rate": 0.23376623376623376
+  },
+  {
+   "sector": "Fintech & Insurtech",
+   "n": 73,
+   "rate": 0.2328767123287671
+  },
+  {
+   "sector": "Cyber Security",
+   "n": 93,
+   "rate": 0.21505376344086022
+  },
+  {
+   "sector": "Health Tech & Life Sciences",
+   "n": 388,
+   "rate": 0.17010309278350516
+  },
+  {
+   "sector": "Business Software",
+   "n": 401,
+   "rate": 0.16458852867830423
+  },
+  {
+   "sector": "Media & Entertainment Technologies",
+   "n": 137,
+   "rate": 0.13138686131386862
+  },
+  {
+   "sector": "Agriculture & Food Technologies",
+   "n": 101,
+   "rate": 0.1188118811881188
+  },
+  {
+   "sector": "Industrial Technologies",
+   "n": 178,
+   "rate": 0.0898876404494382
+  }
+ ]
+}
