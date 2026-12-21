@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unicorn Radar · חברות טכנולוגיה חדשות לפני הגיוס הראשון</title>
-  <meta name="description" content="פיד שבועי של חברות טכנולוגיה ישראליות חדשות מרשם החברות, לפני שמישהו השקיע בהן.">
+  <title>Unicorn Radar · Israeli tech companies before their first round</title>
+  <meta name="description" content="New Israeli tech companies from the Companies Registrar, scored before anyone has invested.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,79 +14,74 @@
         <span class="logo" aria-hidden="true">◎</span>
         <div>
           <h1>Unicorn Radar</h1>
-          <p class="tagline">חברות טכנולוגיה ישראליות חדשות, ישר מרשם החברות. לפני הגיוס הראשון, לפני הכתבה הראשונה.</p>
+          <p class="tagline">New Israeli tech companies, straight from the Companies Registrar. Before the first round.</p>
         </div>
       </div>
       <nav class="tabs" role="tablist">
-        <a href="#feed" role="tab" data-tab="feed">הרדאר</a>
-        <a href="#angels" role="tab" data-tab="angels">אנג'לים</a>
-        <a href="#method" role="tab" data-tab="method">מתודולוגיה</a>
+        <a href="#feed" role="tab" data-tab="feed">Radar</a>
+        <a href="#angels" role="tab" data-tab="angels">Angels</a>
+        <a href="#method" role="tab" data-tab="method">Methodology</a>
       </nav>
     </div>
   </header>
 
-  <p class="print-only print-link wrap">המערכת החיה: <a href="https://crypto-qubit.github.io/unicorn-radar/">crypto-qubit.github.io/unicorn-radar</a></p>
+  <p class="print-only print-link wrap">Live system: <a href="https://crypto-qubit.github.io/unicorn-radar/">crypto-qubit.github.io/unicorn-radar</a></p>
   <main class="wrap">
-    <!-- FEED -->
+    <!-- RADAR -->
     <section id="tab-feed" class="tab" hidden>
-      <p class="intro">המידע מסריקת רשם החברות, עם בדיקה ב-LinkedIn וב-X בדגש על פרופילים של <a href="#angels">אנג'לים</a>. כאן החברות שנרשמו החודש, עם מוצר חי ובלי גיוס מוכרז. כל אחת מקבלת ציון לפי
-        <a href="#method">המסקנות מהעבודה שלי והתזה</a>: מעל 70% לפגוש, מתחת לבדוק.</p>
+      <p class="intro">Registered this month, live product, no announced round. Scored on 7 signals from my
+        <a href="#method">thesis and research</a>: above 70% = meet.</p>
       <div id="picks"></div>
-
     </section>
 
     <!-- ANGELS -->
     <section id="tab-angels" class="tab" hidden>
-      <h2>אנג'לים שהחברות שלהם ממשיכות לגייס</h2>
-      <p class="intro">אנג'לים שהחברות שהם השקיעו בהן בסבב מוקדם
-        גייסו שוב יותר מהממוצע, <b id="angelsBase"></b>. בבדיקה ב-LinkedIn וב-X אני מסתכלת קודם על הפרופילים שלהם:
-        מי מהם עוקב אחרי פאונדרים חדשים, מגיב או משתף.</p>
+      <h2>Angels whose companies raise again</h2>
+      <p class="intro">Their early-stage companies raised a follow-on round more often than average (<b id="angelsBase"></b>).
+        I check their LinkedIn and X activity first: who follows, comments on or shares new founders.</p>
       <p class="angels-count" id="angelsCount"></p>
       <div id="angels" class="angels"></div>
-      <p class="muted small">הפס הוא ציון מתוקנן: אנג'ל עם מעט עסקאות נמשך לכיוון הממוצע, כדי ש-2 מתוך 2 לא ינצח 10 מתוך 13. הקו האנכי הוא הממוצע.
-        מוצגים רק נתונים מצרפיים לכל אנג'ל, בלי שמות חברות.</p>
+      <p class="muted small">Bar = shrunk rate (few deals pull toward the average); vertical line = average. Aggregates only, no company names.</p>
     </section>
 
-    <!-- METHOD -->
+    <!-- METHODOLOGY -->
     <section id="tab-method" class="tab prose" hidden>
-      <h2>מתודולוגיה</h2>
-      <p class="lead">חברות טכנולוגיה מרשם החברות, לפני הגיוס הראשון. כל חברה נבדקת מול 7 סימנים: 4 מהתזה שלי ו-3 ממסקנות עבודת המחקר שלי.</p>
+      <h2>Methodology</h2>
+      <p class="lead">Every company is checked against 7 signals: 4 from my investment thesis, 3 from my research.</p>
 
-      <h3>1. התזה</h3>
+      <h3>1. Thesis</h3>
       <ul>
-        <li><strong>פאונדרים:</strong> יזמות חוזרת · יחידה טכנולוגית או סייבר (8200, ממר"ם) · עבר ב-VC (סביר שיגייסו מאותה קרן) · עבר ב-MNC.</li>
-        <li><strong>מוצר:</strong> עולם פיזי או כאב מקצועי ברור, צעד ראשון מוגדר בתהליך גדול, מתחבר למה שהלקוח כבר משתמש בו.</li>
-        <li><strong>תזמון:</strong> אתר ומוצר חיים, בלי גיוס מוכרז.</li>
+        <li><strong>Founders:</strong> serial founder · tech unit or cyber (8200, Mamram) · ex-VC · ex-MNC.</li>
+        <li><strong>Product:</strong> physical world or clear professional pain; a defined first step; plugs into existing systems.</li>
+        <li><strong>Timing:</strong> live product, no announced round.</li>
       </ul>
 
-      <h3>2. המחקר</h3>
-      <p>מודל GLM לוגיסטי על נתוני Finder (Startup Nation Central). ביום הרישום ידועים רק שלושה מהמשתנים המובהקים, והם נכנסים לציון:
-        <strong>שלב המוצר</strong>, <strong>מספר המייסדים</strong> ו-<strong>B2C</strong> (מקדם שלילי).
-        שאר המשתנים, כמו גיוס ועובדים, מצטברים רק אחרי שמישהו כבר בחר בחברה. לכן המודל משמש להקשר ולא לחיזוי.</p>
+      <h3>2. Research</h3>
+      <p>Logistic GLM on Startup Nation Central (Finder) data. Three significant variables are known at registration and enter the score:
+        <strong>product stage</strong>, <strong>number of founders</strong>, <strong>B2C</strong> (negative). The rest accrue only after funding, so the model is context, not a predictor.</p>
       <div class="callout" id="modelCallout"></div>
-      <p class="muted small">פרופילים שמשנים את הסיכוי לגייס שוב תוך 24 חודשים (מובהקים, p&lt;0.05):</p>
+      <p class="muted small">Profiles that change the odds of a follow-on round within 24 months (p&lt;0.05):</p>
       <div id="baseRates" class="rates"></div>
 
-      <h3>3. הציון</h3>
+      <h3>3. Score</h3>
       <ul class="answers">
-        <li><span class="ans meet">לפגוש</span> מעל 70% מהסימנים מתקיימים.</li>
-        <li><span class="ans check mid">לבדוק</span> 70% ומטה, בדרך כלל כשחסר מידע על הצוות.</li>
+        <li><span class="ans meet">Meet</span> above 70% of signals.</li>
+        <li><span class="ans check mid">Check</span> 70% or below, usually missing team data.</li>
       </ul>
-      <p class="muted">רשימת בדיקה שקופה, לא הסתברות.</p>
 
-      <h3>4. מקורות</h3>
+      <h3>4. Sources</h3>
       <ul class="muted">
-        <li>רשם החברות (data.gov.il), מתעדכן כל יום. מוצגים רק שדות ציבוריים.</li>
-        <li>בדיקה ידנית ב-LinkedIn וב-X, בדגש על פרופילים של <a href="#angels">אנג'לים</a>.</li>
-        <li>לידים חמים מחברים ומהרשת המקצועית שלי.</li>
-        <li>מ-Finder מוצגים רק נתונים מצרפיים. הקוד והמודל פתוחים.</li>
+        <li>Companies Registrar (data.gov.il), updated daily. Public fields only.</li>
+        <li>Manual LinkedIn and X review, focused on <a href="#angels">angel</a> activity.</li>
+        <li>Warm leads from friends and my professional network.</li>
+        <li>Finder: aggregates only. Code and model are open.</li>
       </ul>
     </section>
   </main>
 
   <footer class="wrap foot">
     <span id="updated"></span>
-    <span>מקור: <a href="https://data.gov.il/dataset/ica_companies" rel="noopener">רשם החברות, data.gov.il</a></span>
+    <span>Source: <a href="https://data.gov.il/dataset/ica_companies" rel="noopener">Companies Registrar, data.gov.il</a></span>
   </footer>
 
   <script src="app.js"></script>

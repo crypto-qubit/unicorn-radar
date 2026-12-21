@@ -28,7 +28,7 @@ a { color: var(--accent); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
 .brand { display: flex; gap: 12px; align-items: center; }
 .logo { font-size: 30px; color: var(--accent); line-height: 1; }
-h1 { margin: 0; font-size: 22px; letter-spacing: .2px; direction: ltr; text-align: right; }
+h1 { margin: 0; font-size: 22px; letter-spacing: .2px; }
 .tagline { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 .tabs { display: flex; gap: 4px; }
 .tabs a { text-decoration: none; color: var(--ink); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; }
@@ -146,7 +146,7 @@ button { cursor: pointer; background: var(--accent); color: #fff; border: none; 
 .more-rates[open] summary { margin-bottom: 6px; }
 .more-rates .rates, .more-rates .rate { margin-top: 8px; }
 .rate { grid-template-columns: 220px 1fr 96px; }
-.rate .or { font-weight: 700; text-align: start; direction: rtl; white-space: nowrap; }
+.rate .or { font-weight: 700; text-align: end; white-space: nowrap; }
 .rate .or.down { color: #c0392b; }
 .rate .or.up { color: var(--meet); }
 @media (prefers-color-scheme: dark) { .rate .or.down { color: #ff8a7a; } }

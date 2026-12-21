@@ -4,14 +4,14 @@
   "number": 517450763,
   "incorporated": "2026-12-20",
   "sector": "Business Software",
-  "one_liner": "אוטומציה של עבודת הנדסת מבנים: מתוכניות אדריכליות ועד חישובים סטטיים ותוכניות ביצוע.",
-  "why": "מתחילה מתוכניות זיון: צעד ראשון מוגדר היטב בתוך תהליך הנדסי גדול בהרבה.",
+  "one_liner": "Automates structural engineering: from architectural plans to calculations and construction drawings.",
+  "why": "Starts from rebar layouts, a defined first step.",
   "facts": [
-   "יש אתר פעיל ומוצר מוגדר",
-   "מתחילה מתוכניות זיון"
+   "Live site and defined product",
+   "Starts from rebar layouts"
   ],
   "claims": [
-   "נתוני היעילות באתר הם יעדים בינתיים, לא תוצאות מוכחות"
+   "Efficiency figures on the site are targets, not results"
   ],
   "founders": [
    {
@@ -21,7 +21,7 @@
     "signals": [
      {
       "type": "serial",
-      "detail": "EF Engineering, משרד לתכנון קונסטרוקציה",
+      "detail": "EF Engineering, structural design firm",
       "url": "https://www.linkedin.com/posts/liza-frolov-6a412128b_structuralengineering-aec-contech-activity-7508178729316192256-EYs_"
      }
     ]
@@ -33,7 +33,7 @@
     "signals": [
      {
       "type": "ex_mnc",
-      "detail": "OX Security; ייעוץ ל-BioCatch ו-ThetaRay",
+      "detail": "OX Security; advisor to BioCatch, ThetaRay",
       "url": "https://linkedin.com/in/ella-gross-744715191"
      }
     ]
@@ -49,26 +49,27 @@
   "product_stage": "Released",
   "b2c": false,
   "meet_reasons": [
-   "צעד ראשון מוגדר: מתחילה מתוכניות זיון, בתוך תהליך הנדסי גדול בהרבה.",
-   "עולם פיזי: בנייה, תחום עם הרבה עבודה ידנית.",
-   "צוות משלים: מהנדסת קונסטרוקציה שהקימה משרד משלה, ומנהלת עסקית שמכרה ב-OX Security."
+   "Defined first step: starts from rebar layouts inside a much larger engineering process.",
+   "Physical world: construction, still heavily manual.",
+   "Complementary team: a structural engineer who ran her own firm, and a CBO from OX Security sales."
   ],
-  "order": 2,
-  "business_model": "B2B"
+  "business_model": "B2B",
+  "city_en": "Tel Aviv",
+  "hidden": true
  },
  {
   "name": "RADBEAM",
   "number": 517442356,
   "incorporated": "2026-12-01",
   "sector": "Aerospace, Defense & HLS",
-  "one_liner": "אנטנת beamforming בצד הקרקע שמאריכה את הטווח ומייצבת את קישור התקשורת של רחפנים.",
-  "why": "מתחברת לתחנות קרקע קיימות, בלי להחליף אותן. מכוונת לשימושים תעשייתיים ולביטחון הציבור, והחברה מציינת גם תרחישים ביטחוניים.",
+  "one_liner": "Ground-side beamforming antenna that extends drone range and stabilizes the link.",
+  "why": "Plugs into existing ground stations.",
   "facts": [
-   "יש אתר פעיל ומוצר מוגדר",
-   "מתחברת לתחנות קרקע קיימות"
+   "Live site and defined product",
+   "Works with existing ground stations"
   ],
   "claims": [
-   "תוצאות הניסויים ושיפורי הטווח הם נתונים של החברה עצמה"
+   "Trial results and range gains are company-reported"
   ],
   "founders": [
    {
@@ -82,12 +83,12 @@
      },
      {
       "type": "tech_unit",
-      "detail": "ממר\"ם",
+      "detail": "Mamram",
       "url": "https://app.icebreaker.xyz/profiles/linkedin-yoni-hertzberg-4aba62"
      },
      {
       "type": "ex_mnc",
-      "detail": "EssilorLuxottica (CTO אחרי הרכישה)",
+      "detail": "EssilorLuxottica (CTO post-acquisition)",
       "url": "https://archive.israel21c.org/startup-develops-innovative-hearing-aid-hidden-in-glasses-frame/"
      }
     ]
@@ -103,56 +104,58 @@
   "product_stage": "Released",
   "b2c": false,
   "meet_reasons": [
-   "צעד ראשון מוגדר: אנטנה שמתחברת לתחנות קרקע קיימות, בלי להחליף אותן. מחזור מכירה קצר.",
-   "עולם פיזי, עם ביקוש בתעשייה, בביטחון הציבור ובביטחון.",
-   "ה-CTO כבר עשה את זה: הקים את Nuance Hearing, שנרכשה על ידי EssilorLuxottica, ועכשיו בונה בתחום שלו, עיבוד אותות."
+   "Defined first step: plugs into existing ground stations, no rip-and-replace. Short sales cycle.",
+   "Physical world, with demand in industrial, public-safety and defense use.",
+   "CTO has done it before: co-founded Nuance Hearing (acquired by EssilorLuxottica). Signal processing is his core."
   ],
   "order": 1,
   "business_model": "B2B, B2G",
-  "founders_count": 2
+  "founders_count": 2,
+  "city_en": "Tel Aviv"
  },
  {
   "name": "Pitstop Robotics",
   "number": 517442398,
   "incorporated": "2026-12-01",
   "sector": "Industrial Technologies",
-  "one_liner": "רובוט נמוך שנוסע מתחת לרכב וסורק את התחתית במעבר אחד, עם ראייה ממוחשבת שמסמנת נזקים.",
-  "why": "בדיקת תחתית רכב עדיין נעשית בעיקר ידנית. זו משימה ספציפית שאפשר להפוך לאוטומטית.",
+  "one_liner": "Low-profile robot that scans a vehicle underbody in one pass, flagging damage with computer vision.",
+  "why": "Underbody inspection is still mostly manual.",
   "facts": [
-   "יש אתר פעיל ומוצר מוגדר"
+   "Live site and defined product"
   ],
   "claims": [],
   "founders": [],
   "links": [
    {
-    "label": "אתר",
+    "label": "Website",
     "url": "https://www.pitstoprobotics.com/"
    }
   ],
   "background_checked": "2026-12-21",
-  "founders_note": "המייסדים לא זוהו במקורות פומביים",
+  "founders_note": "Founders not identified in public sources",
   "product_stage": "Released",
   "b2c": false,
   "meet_reasons": [
-   "משימה ידנית ספציפית שאפשר להפוך לאוטומטית: בדיקת תחתית רכב.",
-   "עולם פיזי: רובוטיקה וראייה ממוחשבת.",
-   "הצוות עוד לא ידוע, וזה הדבר הראשון לברר."
+   "Manual, specific task that can be automated.",
+   "Physical world: robotics and computer vision.",
+   "Team unknown: first thing to find out."
   ],
   "hidden": true,
-  "business_model": "B2B"
+  "business_model": "B2B",
+  "city_en": "Jerusalem"
  },
  {
   "name": "TRUSTYRA",
   "number": 517451191,
   "incorporated": "2026-12-20",
   "sector": "Cyber Security",
-  "one_liner": "מעקב שאפשר להוכיח אחרי השימוש בדאטה בענן, ב-SaaS ובמערכות AI, בלי ליצור עוד עותק של המידע הרגיש.",
-  "why": "רלוונטי לכל חברה שצריכה להראות שהיא עומדת בכללי פרטיות ו-AI.",
+  "one_liner": "Provable tracking of data use across cloud, SaaS and AI, without another copy of sensitive data.",
+  "why": "Every company with data and AI must prove privacy compliance.",
   "facts": [
-   "יש אתר פעיל ומוצר מוגדר"
+   "Live site and defined product"
   ],
   "claims": [
-   "לפי החברה, אימות בסביבת ייצור אמיתית עוד לפניה"
+   "Production validation still ahead, per the company"
   ],
   "founders": [
    {
@@ -183,27 +186,28 @@
   "product_stage": "Released",
   "b2c": false,
   "meet_reasons": [
-   "צורך שכל חברה עם דאטה ו-AI מרגישה: להוכיח עמידה בכללי פרטיות.",
-   "יזם חוזר: הקים בעבר את Smart Funding.",
-   "ניסיון בארגון גדול: ניהל IT ב-SAP."
+   "Clear need: proving privacy and AI-governance compliance.",
+   "Serial founder: Smart Funding.",
+   "Ex-MNC: IT at SAP."
   ],
   "hidden": true,
-  "business_model": "B2B"
+  "business_model": "B2B",
+  "city_en": "Kfar Yona"
  },
  {
   "name": "Elbow",
   "number": 517445516,
   "incorporated": "2026-12-07",
   "sector": "Health Tech & Life Sciences",
-  "one_liner": "עוזר AI למטפלים: מתמלל מפגשים, מנסח סיכומים ותוכניות טיפול, ועוזר למצוא מידע בהיסטוריה של המטופל.",
-  "why": "מוצר אנכי לכאב מקצועי ברור.",
+  "one_liner": "AI assistant for therapists: transcribes sessions, drafts notes and treatment plans.",
+  "why": "Vertical product for a clear professional pain.",
   "facts": [
-   "יש אתר פעיל ומוצר מוגדר"
+   "Live site and defined product"
   ],
   "claims": [],
   "to_check": [
-   "פרטיות",
-   "דיוק הסיכומים בפועל"
+   "Privacy",
+   "Note accuracy in practice"
   ],
   "founders": [
    {
@@ -213,7 +217,7 @@
     "signals": [
      {
       "type": "serial",
-      "detail": "מייסד שותף ו-CTO בסטארטאפ שפעל בחשאי",
+      "detail": "Co-founder & CTO of a stealth startup",
       "url": "https://linkedin.com/in/ranyadshalom"
      },
      {
@@ -229,11 +233,12 @@
   "product_stage": "Released",
   "b2c": false,
   "meet_reasons": [
-   "מוצר אנכי לכאב מקצועי ברור: תיעוד קליני שגוזל זמן ממטפלים.",
-   "הפאונדר כבר היה מייסד שותף ו-CTO בסטארטאפ.",
-   "ניסיון הנדסי ב-Amazon וב-Check Point."
+   "Vertical product for a clear pain: clinical documentation.",
+   "Founder was a co-founder and CTO before.",
+   "Engineering at Amazon and Check Point."
   ],
   "hidden": true,
-  "business_model": "B2B"
+  "business_model": "B2B",
+  "city_en": "Ramat Gan"
  }
 ]

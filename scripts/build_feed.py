@@ -24,23 +24,23 @@ from unicorn_radar import registrar
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "data"
 
-# Which coefficients to show as context, with Hebrew labels.
+# Which coefficients to show as context, with English labels.
 BASE_RATE_LABELS = {
-    "sector_grp_Cleantech": "סקטור: קלינטק",
-    "sector_grp_Digital Health and Medical Technologies": "סקטור: בריאות דיגיטלית ומכשור רפואי",
-    "sector_grp_Fintech and eCommerce": "סקטור: פינטק ואיקומרס",
-    "sector_grp_Social Media and Advertising": "סקטור: מדיה חברתית ופרסום",
-    "sector_grp_Security and Safety Technologies": "סקטור: סייבר ואבטחה",
-    "sector_grp_Software Applications": "סקטור: אפליקציות תוכנה",
-    "sector_grp_Enterprise Solutions": "סקטור: פתרונות לארגונים",
-    "sector_grp_Industrial Technologies": "סקטור: טכנולוגיות תעשייה",
-    "sector_grp_Pharmaceuticals": "סקטור: פארמה",
-    "b2c": "מוכרת לצרכנים (B2C)",
-    "b2g": "מוכרת לממשלה (B2G)",
-    "round_type_Seed": "סבב Seed (מול Pre-Seed)",
-    "round_type_SAFE": "סבב SAFE (מול Pre-Seed)",
-    "round_year_2022": "גייסה ב-2022 (מול 2015)",
-    "round_year_2023": "גייסה ב-2023 (מול 2015)",
+    "sector_grp_Cleantech": "Sector: Cleantech",
+    "sector_grp_Digital Health and Medical Technologies": "Sector: Digital health & medtech",
+    "sector_grp_Fintech and eCommerce": "Sector: Fintech & eCommerce",
+    "sector_grp_Social Media and Advertising": "Sector: Social media & ads",
+    "sector_grp_Security and Safety Technologies": "Sector: Security",
+    "sector_grp_Software Applications": "Sector: Software applications",
+    "sector_grp_Enterprise Solutions": "Sector: Enterprise",
+    "sector_grp_Industrial Technologies": "Sector: Industrial tech",
+    "sector_grp_Pharmaceuticals": "Sector: Pharma",
+    "b2c": "B2C",
+    "b2g": "B2G",
+    "round_type_Seed": "Seed (vs Pre-Seed)",
+    "round_type_SAFE": "SAFE (vs Pre-Seed)",
+    "round_year_2022": "Raised in 2022 (vs 2015)",
+    "round_year_2023": "Raised in 2023 (vs 2015)",
 }
 
 
@@ -80,9 +80,9 @@ def build_base_rates() -> None:
                              "p": float(r["p_value"])})
     rows.sort(key=lambda r: r["odds_ratio"])
     write_json(DATA / "base_rates.json", {
-        "question": "חברה גייסה Pre-Seed/Seed/SAFE: האם תגייס שוב בתוך 24 חודשים?",
+        "question": "After a Pre-Seed/Seed/SAFE round, does the company raise again within 24 months?",
         "n": 1864, "base_rate": 0.39,
-        "source": "Finder (Startup Nation Central), סבבים 2015–03/2024. נתונים מצטברים בלבד.",
+        "source": "Finder (Startup Nation Central), rounds 2015 to 03/2024. Aggregates only.",
         "rows": rows,
     })
 
