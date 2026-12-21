@@ -173,10 +173,10 @@ a.sig:hover { text-decoration: underline; }
 .pager a { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: 14px; }
 .pager a.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .company { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px 30px; max-width: 760px; }
-.co-head { display: flex; justify-content: flex-start; gap: 20px; align-items: flex-start; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.co-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .co-head h2 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.3px; }
 .co-line { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
-.verdict { flex: none; order: -1; text-align: center; background: var(--meet-bg); color: var(--meet); border-radius: 14px; padding: 10px 16px; }
+.verdict { flex: none; text-align: center; background: var(--meet-bg); color: var(--meet); border-radius: 14px; padding: 10px 16px; }
 .verdict span { display: block; font-weight: 700; font-size: 15px; }
 .verdict b { font-size: 26px; font-variant-numeric: tabular-nums; }
 .company .block { padding: 20px 0 4px; }
@@ -200,7 +200,7 @@ a.sig:hover { text-decoration: underline; }
 .small { font-size: 13px; }
 @media (max-width: 640px) {
   .company { padding: 20px 16px; }
-  .co-head { flex-direction: column; }
+  .co-head { gap: 12px; } .co-head h2 { font-size: 24px; } .verdict { padding: 8px 10px; } .verdict b { font-size: 20px; }
   .company .cols { grid-template-columns: 1fr; }
 }
 
