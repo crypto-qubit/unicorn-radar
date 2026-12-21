@@ -1,0 +1,128 @@
+{
+ "question": "חברה גייסה Pre-Seed/Seed/SAFE: האם תגייס שוב בתוך 24 חודשים?",
+ "n": 1864,
+ "base_rate": 0.39,
+ "source": "Finder (Startup Nation Central), סבבים 2015–03/2024. נתונים מצטברים בלבד.",
+ "rows": [
+  {
+   "key": "round_year_2023",
+   "label": "גייסה ב-2023 (מול 2015)",
+   "odds_ratio": 0.35,
+   "lo": 0.21,
+   "hi": 0.58,
+   "p": 3.798345781434524e-05
+  },
+  {
+   "key": "sector_grp_Cleantech",
+   "label": "סקטור: קלינטק",
+   "odds_ratio": 0.36,
+   "lo": 0.14,
+   "hi": 0.92,
+   "p": 0.03172722495697898
+  },
+  {
+   "key": "round_year_2022",
+   "label": "גייסה ב-2022 (מול 2015)",
+   "odds_ratio": 0.38,
+   "lo": 0.24,
+   "hi": 0.59,
+   "p": 1.67134157345013e-05
+  },
+  {
+   "key": "sector_grp_Social Media and Advertising",
+   "label": "סקטור: מדיה חברתית ופרסום",
+   "odds_ratio": 0.59,
+   "lo": 0.31,
+   "hi": 1.12,
+   "p": 0.10525990480647704
+  },
+  {
+   "key": "sector_grp_Pharmaceuticals",
+   "label": "סקטור: פארמה",
+   "odds_ratio": 0.59,
+   "lo": 0.27,
+   "hi": 1.33,
+   "p": 0.20560984989076525
+  },
+  {
+   "key": "round_type_Seed",
+   "label": "סבב Seed (מול Pre-Seed)",
+   "odds_ratio": 0.6,
+   "lo": 0.47,
+   "hi": 0.76,
+   "p": 3.4100086337151155e-05
+  },
+  {
+   "key": "sector_grp_Fintech and eCommerce",
+   "label": "סקטור: פינטק ואיקומרס",
+   "odds_ratio": 0.6,
+   "lo": 0.35,
+   "hi": 1.05,
+   "p": 0.07187414825493703
+  },
+  {
+   "key": "sector_grp_Digital Health and Medical Technologies",
+   "label": "סקטור: בריאות דיגיטלית ומכשור רפואי",
+   "odds_ratio": 0.62,
+   "lo": 0.39,
+   "hi": 1.0,
+   "p": 0.049457754259660716
+  },
+  {
+   "key": "sector_grp_Industrial Technologies",
+   "label": "סקטור: טכנולוגיות תעשייה",
+   "odds_ratio": 0.69,
+   "lo": 0.39,
+   "hi": 1.21,
+   "p": 0.19245876732762357
+  },
+  {
+   "key": "sector_grp_Enterprise Solutions",
+   "label": "סקטור: פתרונות לארגונים",
+   "odds_ratio": 0.71,
+   "lo": 0.42,
+   "hi": 1.22,
+   "p": 0.21807471015595992
+  },
+  {
+   "key": "b2c",
+   "label": "מוכרת לצרכנים (B2C)",
+   "odds_ratio": 0.78,
+   "lo": 0.62,
+   "hi": 0.98,
+   "p": 0.036335805880772294
+  },
+  {
+   "key": "b2g",
+   "label": "מוכרת לממשלה (B2G)",
+   "odds_ratio": 0.8,
+   "lo": 0.58,
+   "hi": 1.1,
+   "p": 0.1635253259193138
+  },
+  {
+   "key": "sector_grp_Software Applications",
+   "label": "סקטור: אפליקציות תוכנה",
+   "odds_ratio": 1.02,
+   "lo": 0.61,
+   "hi": 1.72,
+   "p": 0.931388988157573
+  },
+  {
+   "key": "sector_grp_Security and Safety Technologies",
+   "label": "סקטור: סייבר ואבטחה",
+   "odds_ratio": 1.14,
+   "lo": 0.68,
+   "hi": 1.9,
+   "p": 0.6229948862407348
+  },
+  {
+   "key": "round_type_SAFE",
+   "label": "סבב SAFE (מול Pre-Seed)",
+   "odds_ratio": 2.09,
+   "lo": 0.95,
+   "hi": 4.58,
+   "p": 0.06569642945393094
+  }
+ ]
+}

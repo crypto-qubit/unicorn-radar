@@ -1,0 +1,239 @@
+[
+ {
+  "name": "Steel Ai",
+  "number": 517450763,
+  "incorporated": "2026-12-20",
+  "sector": "Business Software",
+  "one_liner": "אוטומציה של עבודת הנדסת מבנים: מתוכניות אדריכליות ועד חישובים סטטיים ותוכניות ביצוע.",
+  "why": "מתחילה מתוכניות זיון: צעד ראשון מוגדר היטב בתוך תהליך הנדסי גדול בהרבה.",
+  "facts": [
+   "יש אתר פעיל ומוצר מוגדר",
+   "מתחילה מתוכניות זיון"
+  ],
+  "claims": [
+   "נתוני היעילות באתר הם יעדים בינתיים, לא תוצאות מוכחות"
+  ],
+  "founders": [
+   {
+    "name": "Liza Frolov",
+    "role": "CEO",
+    "url": "https://www.linkedin.com/in/liza-frolov-6a412128b/",
+    "signals": [
+     {
+      "type": "serial",
+      "detail": "EF Engineering, משרד לתכנון קונסטרוקציה",
+      "url": "https://www.linkedin.com/posts/liza-frolov-6a412128b_structuralengineering-aec-contech-activity-7508178729316192256-EYs_"
+     }
+    ]
+   },
+   {
+    "name": "Ella Gross",
+    "role": "CBO",
+    "url": "https://www.linkedin.com/in/ella-gross-744715191/",
+    "signals": [
+     {
+      "type": "ex_mnc",
+      "detail": "OX Security; ייעוץ ל-BioCatch ו-ThetaRay",
+      "url": "https://linkedin.com/in/ella-gross-744715191"
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/company/steel-ai/"
+   }
+  ],
+  "background_checked": "2026-12-21",
+  "product_stage": "Released",
+  "b2c": false,
+  "meet_reasons": [
+   "צעד ראשון מוגדר: מתחילה מתוכניות זיון, בתוך תהליך הנדסי גדול בהרבה.",
+   "עולם פיזי: בנייה, תחום עם הרבה עבודה ידנית.",
+   "צוות משלים: מהנדסת קונסטרוקציה שהקימה משרד משלה, ומנהלת עסקית שמכרה ב-OX Security."
+  ],
+  "order": 2,
+  "business_model": "B2B"
+ },
+ {
+  "name": "RADBEAM",
+  "number": 517442356,
+  "incorporated": "2026-12-01",
+  "sector": "Aerospace, Defense & HLS",
+  "one_liner": "אנטנת beamforming בצד הקרקע שמאריכה את הטווח ומייצבת את קישור התקשורת של רחפנים.",
+  "why": "מתחברת לתחנות קרקע קיימות, בלי להחליף אותן. מכוונת לשימושים תעשייתיים ולביטחון הציבור, והחברה מציינת גם תרחישים ביטחוניים.",
+  "facts": [
+   "יש אתר פעיל ומוצר מוגדר",
+   "מתחברת לתחנות קרקע קיימות"
+  ],
+  "claims": [
+   "תוצאות הניסויים ושיפורי הטווח הם נתונים של החברה עצמה"
+  ],
+  "founders": [
+   {
+    "name": "Yoni Hertzberg",
+    "role": "CTO",
+    "signals": [
+     {
+      "type": "serial",
+      "detail": "Nuance Hearing, NINA Medical",
+      "url": "https://archive.israel21c.org/startup-develops-innovative-hearing-aid-hidden-in-glasses-frame/"
+     },
+     {
+      "type": "tech_unit",
+      "detail": "ממר\"ם",
+      "url": "https://app.icebreaker.xyz/profiles/linkedin-yoni-hertzberg-4aba62"
+     },
+     {
+      "type": "ex_mnc",
+      "detail": "EssilorLuxottica (CTO אחרי הרכישה)",
+      "url": "https://archive.israel21c.org/startup-develops-innovative-hearing-aid-hidden-in-glasses-frame/"
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/company/radbeam-uav/"
+   }
+  ],
+  "background_checked": "2026-12-21",
+  "product_stage": "Released",
+  "b2c": false,
+  "meet_reasons": [
+   "צעד ראשון מוגדר: אנטנה שמתחברת לתחנות קרקע קיימות, בלי להחליף אותן. מחזור מכירה קצר.",
+   "עולם פיזי, עם ביקוש בתעשייה, בביטחון הציבור ובביטחון.",
+   "ה-CTO כבר עשה את זה: הקים את Nuance Hearing, שנרכשה על ידי EssilorLuxottica, ועכשיו בונה בתחום שלו, עיבוד אותות."
+  ],
+  "order": 1,
+  "business_model": "B2B, B2G",
+  "founders_count": 2
+ },
+ {
+  "name": "Pitstop Robotics",
+  "number": 517442398,
+  "incorporated": "2026-12-01",
+  "sector": "Industrial Technologies",
+  "one_liner": "רובוט נמוך שנוסע מתחת לרכב וסורק את התחתית במעבר אחד, עם ראייה ממוחשבת שמסמנת נזקים.",
+  "why": "בדיקת תחתית רכב עדיין נעשית בעיקר ידנית. זו משימה ספציפית שאפשר להפוך לאוטומטית.",
+  "facts": [
+   "יש אתר פעיל ומוצר מוגדר"
+  ],
+  "claims": [],
+  "founders": [],
+  "links": [
+   {
+    "label": "אתר",
+    "url": "https://www.pitstoprobotics.com/"
+   }
+  ],
+  "background_checked": "2026-12-21",
+  "founders_note": "המייסדים לא זוהו במקורות פומביים",
+  "product_stage": "Released",
+  "b2c": false,
+  "meet_reasons": [
+   "משימה ידנית ספציפית שאפשר להפוך לאוטומטית: בדיקת תחתית רכב.",
+   "עולם פיזי: רובוטיקה וראייה ממוחשבת.",
+   "הצוות עוד לא ידוע, וזה הדבר הראשון לברר."
+  ],
+  "hidden": true,
+  "business_model": "B2B"
+ },
+ {
+  "name": "TRUSTYRA",
+  "number": 517451191,
+  "incorporated": "2026-12-20",
+  "sector": "Cyber Security",
+  "one_liner": "מעקב שאפשר להוכיח אחרי השימוש בדאטה בענן, ב-SaaS ובמערכות AI, בלי ליצור עוד עותק של המידע הרגיש.",
+  "why": "רלוונטי לכל חברה שצריכה להראות שהיא עומדת בכללי פרטיות ו-AI.",
+  "facts": [
+   "יש אתר פעיל ומוצר מוגדר"
+  ],
+  "claims": [
+   "לפי החברה, אימות בסביבת ייצור אמיתית עוד לפניה"
+  ],
+  "founders": [
+   {
+    "name": "Eitan Caspi",
+    "role": "Founder & CEO",
+    "url": "https://www.linkedin.com/in/eitan-caspi-5063011b/",
+    "signals": [
+     {
+      "type": "serial",
+      "detail": "Smart Funding",
+      "url": "https://www.jpost.com/jerusalem-report/smart-funding-helps-serious-entrepreneurs-invest-in-israel-650020"
+     },
+     {
+      "type": "ex_mnc",
+      "detail": "SAP",
+      "url": "https://www.smartfunding.co.il/investment_opportunities/MTU4/"
+     }
+    ]
+   }
+  ],
+  "links": [
+   {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/company/trustyra/"
+   }
+  ],
+  "background_checked": "2026-12-21",
+  "product_stage": "Released",
+  "b2c": false,
+  "meet_reasons": [
+   "צורך שכל חברה עם דאטה ו-AI מרגישה: להוכיח עמידה בכללי פרטיות.",
+   "יזם חוזר: הקים בעבר את Smart Funding.",
+   "ניסיון בארגון גדול: ניהל IT ב-SAP."
+  ],
+  "hidden": true,
+  "business_model": "B2B"
+ },
+ {
+  "name": "Elbow",
+  "number": 517445516,
+  "incorporated": "2026-12-07",
+  "sector": "Health Tech & Life Sciences",
+  "one_liner": "עוזר AI למטפלים: מתמלל מפגשים, מנסח סיכומים ותוכניות טיפול, ועוזר למצוא מידע בהיסטוריה של המטופל.",
+  "why": "מוצר אנכי לכאב מקצועי ברור.",
+  "facts": [
+   "יש אתר פעיל ומוצר מוגדר"
+  ],
+  "claims": [],
+  "to_check": [
+   "פרטיות",
+   "דיוק הסיכומים בפועל"
+  ],
+  "founders": [
+   {
+    "name": "Ran Yad Shalom",
+    "role": "Founder",
+    "url": "https://www.linkedin.com/in/ranyadshalom/",
+    "signals": [
+     {
+      "type": "serial",
+      "detail": "מייסד שותף ו-CTO בסטארטאפ שפעל בחשאי",
+      "url": "https://linkedin.com/in/ranyadshalom"
+     },
+     {
+      "type": "ex_mnc",
+      "detail": "Amazon, Check Point",
+      "url": "https://patents.us/inventors/ran-yad-shalom"
+     }
+    ]
+   }
+  ],
+  "links": [],
+  "background_checked": "2026-12-21",
+  "product_stage": "Released",
+  "b2c": false,
+  "meet_reasons": [
+   "מוצר אנכי לכאב מקצועי ברור: תיעוד קליני שגוזל זמן ממטפלים.",
+   "הפאונדר כבר היה מייסד שותף ו-CTO בסטארטאפ.",
+   "ניסיון הנדסי ב-Amazon וב-Check Point."
+  ],
+  "hidden": true,
+  "business_model": "B2B"
+ }
+]

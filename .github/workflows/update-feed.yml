@@ -1,0 +1,49 @@
+name: Update registrar feed and deploy site
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # daily, 07:00/08:00 Israel time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "src/unicorn_radar/registrar.py", "scripts/build_feed.py"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull new companies from the registrar (stdlib only)
+        run: PYTHONPATH=src python scripts/build_feed.py --days 30
+      - name: Commit updated data
+        run: |
+          git config user.name "unicorn-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || git commit -m "Update registrar feed $(date -u +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

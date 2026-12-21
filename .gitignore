@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: the Finder (Startup Nation Central) dataset is licensed for research only.
+# Never commit raw data.
+/data/
+*.csv
+*.xlsx
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Outputs that contain company-level data derived from the licensed dataset
+outputs/
+
+# Aggregate model statistics (no company rows) are fine to publish
+!reports/*.csv
+
+# Private drafts and local tooling
+note/
+.claude/
+*.joblib
+docs/
+reports/FINDINGS.md
+reports/metrics*.json

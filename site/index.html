@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unicorn Radar · חברות טכנולוגיה חדשות לפני הגיוס הראשון</title>
+  <meta name="description" content="פיד שבועי של חברות טכנולוגיה ישראליות חדשות מרשם החברות, לפני שמישהו השקיע בהן.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◎</span>
+        <div>
+          <h1>Unicorn Radar</h1>
+          <p class="tagline">חברות טכנולוגיה ישראליות חדשות, ישר מרשם החברות. לפני הגיוס הראשון, לפני הכתבה הראשונה.</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <a href="#feed" role="tab" data-tab="feed">הרדאר</a>
+        <a href="#angels" role="tab" data-tab="angels">אנג'לים</a>
+        <a href="#method" role="tab" data-tab="method">מתודולוגיה</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- FEED -->
+    <section id="tab-feed" class="tab" hidden>
+      <p class="intro">המידע מסריקת רשם החברות, עם בדיקה ב-LinkedIn וב-X בדגש על פרופילים של <a href="#angels">אנג'לים</a>. כאן החברות שנרשמו החודש, עם מוצר חי ובלי גיוס מוכרז. כל אחת מקבלת ציון לפי
+        <a href="#method">המסקנות מהעבודה שלי והתזה</a>: מעל 70% לפגוש, מתחת לבדוק.</p>
+      <div id="picks"></div>
+
+    </section>
+
+    <!-- ANGELS -->
+    <section id="tab-angels" class="tab" hidden>
+      <h2>אנג'לים שהחברות שלהם ממשיכות לגייס</h2>
+      <p class="intro">אנג'לים שהחברות שהם השקיעו בהן בסבב מוקדם
+        גייסו שוב יותר מהממוצע, <b id="angelsBase"></b>. בבדיקה ב-LinkedIn וב-X אני מסתכלת קודם על הפרופילים שלהם:
+        מי מהם עוקב אחרי פאונדרים חדשים, מגיב או משתף.</p>
+      <p class="angels-count" id="angelsCount"></p>
+      <div id="angels" class="angels"></div>
+      <p class="muted small">הפס הוא ציון מתוקנן: אנג'ל עם מעט עסקאות נמשך לכיוון הממוצע, כדי ש-2 מתוך 2 לא ינצח 10 מתוך 13. הקו האנכי הוא הממוצע.
+        מוצגים רק נתונים מצרפיים לכל אנג'ל, בלי שמות חברות.</p>
+    </section>
+
+    <!-- METHOD -->
+    <section id="tab-method" class="tab prose" hidden>
+      <h2>מתודולוגיה</h2>
+      <p class="lead">חברות טכנולוגיה מרשם החברות, לפני הגיוס הראשון. כל חברה נבדקת מול 7 סימנים: 4 מהתזה שלי ו-3 ממסקנות עבודת המחקר שלי.</p>
+
+      <h3>1. התזה</h3>
+      <ul>
+        <li><strong>פאונדרים:</strong> יזמות חוזרת · יחידה טכנולוגית או סייבר (8200, ממר"ם) · עבר ב-VC (סביר שיגייסו מאותה קרן) · עבר ב-MNC.</li>
+        <li><strong>מוצר:</strong> עולם פיזי או כאב מקצועי ברור, צעד ראשון מוגדר בתהליך גדול, מתחבר למה שהלקוח כבר משתמש בו.</li>
+        <li><strong>תזמון:</strong> אתר ומוצר חיים, בלי גיוס מוכרז.</li>
+      </ul>
+
+      <h3>2. המחקר</h3>
+      <p>מודל GLM לוגיסטי על נתוני Finder (Startup Nation Central). ביום הרישום ידועים רק שלושה מהמשתנים המובהקים, והם נכנסים לציון:
+        <strong>שלב המוצר</strong>, <strong>מספר המייסדים</strong> ו-<strong>B2C</strong> (מקדם שלילי).
+        שאר המשתנים, כמו גיוס ועובדים, מצטברים רק אחרי שמישהו כבר בחר בחברה. לכן המודל משמש להקשר ולא לחיזוי.</p>
+      <div class="callout" id="modelCallout"></div>
+      <p class="muted small">פרופילים שמשנים את הסיכוי לגייס שוב תוך 24 חודשים (מובהקים, p&lt;0.05):</p>
+      <div id="baseRates" class="rates"></div>
+
+      <h3>3. הציון</h3>
+      <ul class="answers">
+        <li><span class="ans meet">לפגוש</span> מעל 70% מהסימנים מתקיימים.</li>
+        <li><span class="ans check mid">לבדוק</span> 70% ומטה, בדרך כלל כשחסר מידע על הצוות.</li>
+      </ul>
+      <p class="muted">רשימת בדיקה שקופה, לא הסתברות.</p>
+
+      <h3>4. מקורות</h3>
+      <ul class="muted">
+        <li>רשם החברות (data.gov.il), מתעדכן כל יום. מוצגים רק שדות ציבוריים.</li>
+        <li>בדיקה ידנית ב-LinkedIn וב-X, בדגש על פרופילים של <a href="#angels">אנג'לים</a>.</li>
+        <li>לידים חמים מחברים ומהרשת המקצועית שלי.</li>
+        <li>מ-Finder מוצגים רק נתונים מצרפיים. הקוד והמודל פתוחים.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span id="updated"></span>
+    <span>מקור: <a href="https://data.gov.il/dataset/ica_companies" rel="noopener">רשם החברות, data.gov.il</a></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
