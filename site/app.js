@@ -1,4 +1,6 @@
 "use strict";
+// Scripts run here: switch from "all sections stacked" to tabs.
+document.documentElement.classList.remove("nojs");
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>

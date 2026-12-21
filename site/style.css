@@ -274,6 +274,6 @@ body { min-height: 100vh; }
 }
 html, body { background-attachment: fixed; }
 @media print { html, body { background-attachment: scroll; } }
-/* Cards as dark as the page itself (like Methodology), grid faintly showing through. */
-.company, .angel { background: transparent !important; box-shadow: none !important; }
-@media print { .top { background: rgba(6,10,26,.82); } }
+/* Where scripts don't run (phone file viewers, mail previews): show every section, no tabs. */
+.nojs .tabs { display: none; }
+.nojs .tab[hidden] { display: block; margin-top: 36px; }
