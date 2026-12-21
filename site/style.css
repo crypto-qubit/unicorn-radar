@@ -277,3 +277,5 @@ html, body { background-attachment: fixed; }
 /* Where scripts don't run (phone file viewers, mail previews): show every section, no tabs. */
 .nojs .tabs { display: none; }
 .nojs .tab[hidden] { display: block; margin-top: 36px; }
+.nojs .company[hidden] { display: block; margin-top: 24px; }
+.nojs .pager, .nojs .co-nav { display: none; }

@@ -55,7 +55,8 @@
   ],
   "business_model": "B2B",
   "city_en": "Tel Aviv",
-  "hidden": true
+  "hidden": true,
+  "order": 2
  },
  {
   "name": "RADBEAM",

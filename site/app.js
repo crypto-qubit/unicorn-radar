@@ -120,9 +120,12 @@ function paperRows(p) {
 
 /* ---------- radar: one company per page ---------- */
 let sortedPicks = [];
+// "?all" (or the 5-company file) shows every company I checked, not only the radar pick.
+const SHOW_ALL = new URLSearchParams(location.search).has("all") ||
+  (typeof EMBED !== "undefined" && EMBED.all === true);
 function renderPicks(picks) {
   // Only picks on the radar, in the order I set (then by score).
-  sortedPicks = picks.filter((p) => !p.hidden)
+  sortedPicks = picks.filter((p) => SHOW_ALL || !p.hidden)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || score(b).total - score(a).total);
   renderPick();
 }
@@ -130,9 +133,16 @@ function renderPicks(picks) {
 function renderPick() {
   const box = $("#picks");
   if (!sortedPicks.length) { box.innerHTML = `<p class="empty">First pick coming soon.</p>`; return; }
-  let i = sortedPicks.findIndex((p) => "pick-" + p.number === hashNow());
-  if (i < 0) i = 0;
-  const p = sortedPicks[i];
+  let active = sortedPicks.findIndex((p) => "pick-" + p.number === hashNow());
+  if (active < 0) active = 0;
+  // Every company is rendered; only the active one is shown. Where scripts
+  // don't run (phone viewers), CSS shows them all one below another.
+  box.innerHTML = (sortedPicks.length > 1 ? `<nav class="pager">
+      ${sortedPicks.map((q, j) => `<a href="#pick-${q.number}" class="${j === active ? "on" : ""}">${esc(q.name)} <span class="pct ${pctClass(pct(q))}">${pct(q)}%</span></a>`).join("")}
+    </nav>` : "") + sortedPicks.map((q, j) => companyHtml(q, j, j === active)).join("");
+}
+
+function companyHtml(p, i, on) {
   const sc = score(p);
   const v = pct(p);
   const reg = companies.find((c) => c.number === p.number);
@@ -145,11 +155,8 @@ function renderPick() {
   const prev = sortedPicks[i - 1];
   const next = sortedPicks[i + 1];
 
-  box.innerHTML = `
-    ${sortedPicks.length > 1 ? `<nav class="pager">
-      ${sortedPicks.map((q, j) => `<a href="#pick-${q.number}" class="${j === i ? "on" : ""}">${esc(q.name)} <span class="pct ${pctClass(pct(q))}">${pct(q)}%</span></a>`).join("")}
-    </nav>` : ""}
-    <article class="company">
+  return `
+    <article class="company"${on ? "" : " hidden"}>
       <header class="co-head">
         <div>
           <h2>${esc(p.name)}</h2>
