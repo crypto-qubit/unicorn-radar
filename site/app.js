@@ -209,12 +209,12 @@ function renderAngels(d) {
 
 /* ---------- methodology ---------- */
 function rateSvg(r) {
-  // log scale, 0.1 .. 10, with 1 in the middle
-  const x = (v) => (Math.log10(Math.min(10, Math.max(0.1, v))) + 1) * 50;
+  // log scale from 1 (average, left edge) to 10
+  const x = (v) => Math.log10(Math.min(10, Math.max(1, v))) * 100;
   return `<svg viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="50" y1="0" x2="50" y2="22" stroke="currentColor" stroke-opacity=".25" stroke-width=".4"/>
-    <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="var(--accent)" stroke-width="1.4"/>
-    <circle cx="${x(r.odds_ratio)}" cy="11" r="2.6" fill="var(--accent)"/>
+    <line x1="0.3" y1="0" x2="0.3" y2="22" stroke="currentColor" stroke-opacity=".35" stroke-width=".6"/>
+    <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="var(--hi)" stroke-width="1.4"/>
+    <circle cx="${x(r.odds_ratio)}" cy="11" r="2.6" fill="var(--hi)"/>
   </svg>`;
 }
 
@@ -224,21 +224,14 @@ function renderMethod(br) {
     [br.n.toLocaleString("en-US"), "companies with an early round"],
     [Math.round(br.base_rate * 100) + "%", "raised again within 24 months"],
   ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
-  const effect = (or) => or < 1 ? `${Math.round((1 - or) * 100)}% lower` : `${or.toFixed(1)}× higher`;
   const axis = `<div class="rate axis"><span></span>
-      <div class="ticks"><span>Lower odds</span><span>Average</span><span>Higher odds</span></div><span></span></div>`;
+      <div class="ticks"><span>Average</span><span>Higher odds</span></div><span></span></div>`;
   const row = (r) => `<div class="rate">
-      <span>${esc(r.label_en || r.label)}</span>
+      <span>${esc(r.label)}</span>
       ${rateSvg(r)}
-      <span class="or ${r.odds_ratio < 1 ? "down" : "up"}">${effect(r.odds_ratio)}</span>
+      <span class="or up">${r.odds_ratio.toFixed(1)}× higher</span>
     </div>`;
-  const sig = br.rows.filter((r) => r.p < 0.05);
-  const rest = br.rows.filter((r) => r.p >= 0.05);
-  $("#baseRates").innerHTML = axis + sig.map(row).join("") +
-    (rest.length ? `<details class="more-rates">
-      <summary>${rest.length} more profiles, not significant</summary>
-      ${axis}${rest.map(row).join("")}
-    </details>` : "");
+  $("#baseRates").innerHTML = axis + br.rows.map(row).join("");
 }
 
 /* ---------- boot ---------- */

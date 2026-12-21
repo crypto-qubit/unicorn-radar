@@ -24,26 +24,6 @@ from unicorn_radar import registrar
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "data"
 
-# Which coefficients to show as context, with English labels.
-BASE_RATE_LABELS = {
-    "sector_grp_Cleantech": "Sector: Cleantech",
-    "sector_grp_Digital Health and Medical Technologies": "Sector: Digital health & medtech",
-    "sector_grp_Fintech and eCommerce": "Sector: Fintech & eCommerce",
-    "sector_grp_Social Media and Advertising": "Sector: Social media & ads",
-    "sector_grp_Security and Safety Technologies": "Sector: Security",
-    "sector_grp_Software Applications": "Sector: Software applications",
-    "sector_grp_Enterprise Solutions": "Sector: Enterprise",
-    "sector_grp_Industrial Technologies": "Sector: Industrial tech",
-    "sector_grp_Pharmaceuticals": "Sector: Pharma",
-    "b2c": "B2C",
-    "b2g": "B2G",
-    "round_type_Seed": "Seed (vs Pre-Seed)",
-    "round_type_SAFE": "SAFE (vs Pre-Seed)",
-    "round_year_2022": "Raised in 2022 (vs 2015)",
-    "round_year_2023": "Raised in 2023 (vs 2015)",
-}
-
-
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -65,24 +45,37 @@ def update_archive(companies: list[dict]) -> int:
     return added
 
 
+# Signals that RAISE the odds of a follow-on round: significant (p<0.05) and
+# odds ratio >= 1.5. (file, coefficient, label)
+UPLIFT = [
+    ("coefficients.csv", "accelerator_before", "Accelerator before the round"),
+    ("coefficients_history.csv", "amount_missing", "Round amount undisclosed"),
+    ("coefficients.csv", "round_type_SAFE", "SAFE round (vs Pre-Seed)"),
+]
+MIN_OR, MAX_P = 1.5, 0.05
+
+
 def build_base_rates() -> None:
-    src = ROOT / "reports" / "coefficients_history.csv"
-    if not src.exists():
-        return
+    tables = {}
+    for name in {f for f, _, _ in UPLIFT}:
+        src = ROOT / "reports" / name
+        if not src.exists():
+            return
+        with src.open(encoding="utf-8") as f:
+            tables[name] = {r[""]: r for r in csv.DictReader(f)}
     rows = []
-    with src.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            key = r[""]
-            if key in BASE_RATE_LABELS:
-                rows.append({"key": key, "label": BASE_RATE_LABELS[key],
-                             "odds_ratio": round(float(r["odds_ratio"]), 2),
-                             "lo": round(float(r["or_lo"]), 2), "hi": round(float(r["or_hi"]), 2),
-                             "p": float(r["p_value"])})
-    rows.sort(key=lambda r: r["odds_ratio"])
+    for name, key, label in UPLIFT:
+        r = tables[name].get(key)
+        if r and float(r["odds_ratio"]) >= MIN_OR and float(r["p_value"]) < MAX_P:
+            rows.append({"key": key, "label": label,
+                         "odds_ratio": round(float(r["odds_ratio"]), 2),
+                         "lo": round(float(r["or_lo"]), 2), "hi": round(float(r["or_hi"]), 2),
+                         "p": float(r["p_value"])})
+    rows.sort(key=lambda r: -r["odds_ratio"])
     write_json(DATA / "base_rates.json", {
         "question": "After a Pre-Seed/Seed/SAFE round, does the company raise again within 24 months?",
         "n": 1864, "base_rate": 0.39,
-        "source": "Finder (Startup Nation Central), rounds 2015 to 03/2024. Aggregates only.",
+        "source": "Finder (Startup Nation Central). Aggregates only.",
         "rows": rows,
     })
 
