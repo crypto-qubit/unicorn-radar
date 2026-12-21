@@ -275,5 +275,5 @@ body { min-height: 100vh; }
 html, body { background-attachment: fixed; }
 @media print { html, body { background-attachment: scroll; } }
 /* Cards as dark as the page itself (like Methodology), grid faintly showing through. */
-.company, .angel { background: rgba(6,10,26,.82); }
+.company, .angel { background: transparent !important; box-shadow: none !important; }
 @media print { .top { background: rgba(6,10,26,.82); } }
