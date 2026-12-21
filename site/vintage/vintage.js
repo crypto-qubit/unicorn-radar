@@ -22,40 +22,40 @@ const CATEGORY_EN = {
 };
 const TECH_MIN = 60;
 
-function kpis(m, feed, angels) {
+function kpis(m, feed) {
   const tech = feed.companies.filter((c) => c.tech_score >= TECH_MIN).length;
-  const acc = m.drivers.find((d) => d.label.startsWith("Accelerator"));
-  const y23 = m.drivers.find((d) => d.label.includes("2023"));
+  const y23 = (m.squeeze || []).find((d) => d.label === "2023");
   $("#kpis").innerHTML = [
     [m.n.toLocaleString("en-US"), "Israeli Pre-Seed / Seed / SAFE rounds analysed"],
     [Math.round(m.base_rate * 100) + "%", `raised a follow-on round within ${m.window_months} months`],
     [y23 ? `−${Math.round((1 - y23.odds_ratio) * 100)}%` : "—", "follow-on odds for the 2023 cohort vs 2015"],
     [tech ? String(tech) : "—", "new tech companies registered in the last 30 days"],
   ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
-  return { acc, y23 };
 }
 
+// The 5 most significant factors that raise the odds, most significant first.
 function drivers(m) {
-  // log scale 0.1 .. 10, 1 (no effect) in the middle
-  const x = (v) => (Math.log10(Math.min(10, Math.max(0.1, v))) + 1) * 50;
+  // log scale from 1 (no effect, left edge) to 10
+  const x = (v) => Math.log10(Math.min(10, Math.max(1, v))) * 100;
   const svg = (r) => `<svg viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="50" y1="0" x2="50" y2="22" stroke="currentColor" stroke-opacity=".3" stroke-width=".5"/>
-      <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="${r.odds_ratio >= 1 ? "var(--hi)" : "#ff6b8b"}" stroke-width="1.4"/>
-      <circle cx="${x(r.odds_ratio)}" cy="11" r="2.6" fill="${r.odds_ratio >= 1 ? "var(--hi)" : "#ff6b8b"}"/>
+      <line x1="0.3" y1="0" x2="0.3" y2="22" stroke="currentColor" stroke-opacity=".35" stroke-width=".6"/>
+      <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="var(--hi)" stroke-width="1.4"/>
+      <circle cx="${x(r.odds_ratio)}" cy="11" r="2.6" fill="var(--hi)"/>
     </svg>`;
-  const effect = (or) => or >= 1 ? `${or.toFixed(1)}× higher` : `${Math.round((1 - or) * 100)}% lower`;
-  $("#drivers").innerHTML = `<div class="drv axis"><span></span><div class="ticks"><span>Lower odds</span><span>No effect</span><span>Higher odds</span></div><span></span></div>` +
-    m.drivers.map((r) => `<div class="drv"><span>${esc(r.label)}</span>${svg(r)}<span class="or ${r.odds_ratio >= 1 ? "up" : "down"}">${effect(r.odds_ratio)}</span></div>`).join("");
+  const pTxt = (p) => p < 0.001 ? "p<0.001" : `p=${p.toFixed(3)}`;
+  $("#drivers").innerHTML = `<div class="drv axis"><span></span><div class="ticks"><span>No effect</span><span>Higher odds</span></div><span></span></div>` +
+    m.drivers.map((r) => `<div class="drv"><span>${esc(r.label)} <small class="muted">${pTxt(r.p)}</small></span>${svg(r)}<span class="or up">${r.odds_ratio.toFixed(1)}× higher</span></div>`).join("");
 }
 
 function takeaways(m) {
   const get = (s) => m.drivers.find((d) => d.label.includes(s));
-  const y22 = get("2022"), y23 = get("2023"), acc = get("Accelerator"), safe = get("SAFE"), clean = get("Cleantech");
-  const pctLower = (d) => Math.round((1 - d.odds_ratio) * 100);
+  const [y22, y23] = m.squeeze || [];
+  const big = get("$1M"), many = get("3+"), us = get("US"), acc = get("Accelerator"), lead = get("lead");
+  const lower = (d) => Math.round((1 - d.odds_ratio) * 100);
   const items = [];
-  if (y22 && y23) items.push(`<b>The squeeze is visible at the earliest stage:</b> 2022–23 cohorts had ${pctLower(y22)}–${pctLower(y23)}% lower odds of a next round than 2015.`);
-  if (acc && safe) items.push(`<b>Structure beats sector:</b> accelerator backing (${acc.odds_ratio.toFixed(1)}×) and SAFE rounds (${safe.odds_ratio.toFixed(1)}×) roughly double the odds.`);
-  if (clean) items.push(`<b>Capital-heavy sectors wait longer:</b> cleantech odds ${pctLower(clean)}% lower; B2C also lower.`);
+  if (y22 && y23) items.push(`<b>The squeeze is visible at the earliest stage:</b> 2022–23 cohorts had ${lower(y22)}–${lower(y23)}% lower odds of a next round than 2015.`);
+  if (big && many) items.push(`<b>Round quality predicts the next round:</b> $1M+ (${big.odds_ratio.toFixed(1)}×) and 3+ investors (${many.odds_ratio.toFixed(1)}×) are the strongest signals.`);
+  if (us || lead || acc) items.push(`<b>Who is in the round matters:</b> ${[us && `a US investor (${us.odds_ratio.toFixed(1)}×)`, lead && `a named lead (${lead.odds_ratio.toFixed(1)}×)`, acc && `prior accelerator (${acc.odds_ratio.toFixed(1)}×)`].filter(Boolean).join(", ")}.`);
   $("#takeaways").innerHTML = items.map((t) => `<li>${t}</li>`).join("");
 }
 
@@ -93,7 +93,7 @@ function supply(feed) {
   const when = feed.generated_at ? new Date(feed.generated_at) : new Date();
   $("#asof").textContent = when.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   $("#updated").textContent = "Updated " + when.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-  if (m) { kpis(m, feed, a); drivers(m); takeaways(m); }
+  if (m) { kpis(m, feed); drivers(m); takeaways(m); }
   track(a);
   supply(feed);
 })();

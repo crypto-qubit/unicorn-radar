@@ -5,46 +5,55 @@
  "source": "Startup Nation Central (Finder), Pre-Seed/Seed/SAFE rounds 2015 to 03/2024",
  "drivers": [
   {
+   "label": "Round of $1M or more",
+   "odds_ratio": 1.57,
+   "lo": 1.26,
+   "hi": 1.96,
+   "p": 5.088705129300989e-05
+  },
+  {
+   "label": "3+ investors in the round",
+   "odds_ratio": 1.38,
+   "lo": 1.09,
+   "hi": 1.75,
+   "p": 0.008068494989272855
+  },
+  {
+   "label": "US investor in the round",
+   "odds_ratio": 1.27,
+   "lo": 1.05,
+   "hi": 1.55,
+   "p": 0.015068277284847064
+  },
+  {
    "label": "Accelerator before the round",
    "odds_ratio": 2.61,
    "lo": 1.16,
-   "hi": 5.85
+   "hi": 5.85,
+   "p": 0.02033583517639395
   },
   {
-   "label": "SAFE round (vs Pre-Seed)",
-   "odds_ratio": 2.14,
-   "lo": 1.06,
-   "hi": 4.32
-  },
+   "label": "Named lead investor",
+   "odds_ratio": 1.26,
+   "lo": 1.03,
+   "hi": 1.54,
+   "p": 0.027569784623845878
+  }
+ ],
+ "squeeze": [
   {
-   "label": "B2C business model",
-   "odds_ratio": 0.78,
-   "lo": 0.62,
-   "hi": 0.98
-  },
-  {
-   "label": "Seed round (vs Pre-Seed)",
-   "odds_ratio": 0.6,
-   "lo": 0.47,
-   "hi": 0.76
-  },
-  {
-   "label": "Raised in 2022 (vs 2015)",
+   "label": "2022",
    "odds_ratio": 0.38,
    "lo": 0.24,
-   "hi": 0.59
+   "hi": 0.59,
+   "p": 1.67134157345013e-05
   },
   {
-   "label": "Sector: Cleantech",
-   "odds_ratio": 0.36,
-   "lo": 0.14,
-   "hi": 0.92
-  },
-  {
-   "label": "Raised in 2023 (vs 2015)",
+   "label": "2023",
    "odds_ratio": 0.35,
    "lo": 0.21,
-   "hi": 0.58
+   "hi": 0.58,
+   "p": 3.798345781434524e-05
   }
  ]
 }

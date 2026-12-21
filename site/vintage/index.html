@@ -19,7 +19,7 @@
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-top: 12px; }
     .take { margin: 10px 0 0; padding-left: 18px; }
     .take li { margin: 4px 0; }
-    .drv { display: grid; grid-template-columns: 230px 1fr 92px; gap: 12px; align-items: center; padding: 5px 0; font-size: 14.5px; }
+    .drv { display: grid; grid-template-columns: 290px 1fr 92px; gap: 12px; align-items: center; padding: 5px 0; font-size: 14.5px; }
     .drv svg { width: 100%; height: 22px; display: block; }
     .drv .or { font-family: var(--mono); font-weight: 700; text-align: end; white-space: nowrap; }
     .drv .or.up { color: var(--hi); } .drv .or.down { color: #ff6b8b; }
@@ -50,7 +50,7 @@
       .lede { font-size: 13px; margin: 4px 0 8px; }
       .kpi { padding: 8px 10px; } .kpi b { font-size: 19px; } .kpi span { font-size: 10.5px; }
       .panel { padding: 10px 14px; margin-top: 6px; break-inside: avoid; }
-      .drv { font-size: 11.5px; padding: 2px 0; grid-template-columns: 200px 1fr 80px; } .drv svg { height: 16px; }
+      .drv { font-size: 11.5px; padding: 2px 0; grid-template-columns: 250px 1fr 80px; } .drv svg { height: 16px; }
       .take { font-size: 11.5px; } .take li { margin: 1px 0; }
       table.tr { font-size: 11.5px; } table.tr td { padding: 4px 6px; } table.tr th { padding: 3px 6px; font-size: 10.5px; }
       .bars .row { font-size: 11px; padding: 1px 0; grid-template-columns: 140px 1fr 30px; } .bars .track { height: 7px; }
@@ -82,7 +82,7 @@
 
     <section class="panel">
       <p class="kicker">1 · Follow-on odds</p>
-      <h2>What moves the odds of a next round within 24 months</h2>
+      <h2>5 most significant factors that raise the odds of a next round</h2>
       <div id="drivers"></div>
       <ul class="take" id="takeaways"></ul>
     </section>
@@ -105,7 +105,7 @@
     <section class="sources-block">
       <h2>Method &amp; sources</h2>
       <ul class="sources">
-        <li>Logistic GLM on Startup Nation Central (Finder) rounds, 2015 to 03/2024. Only significant effects (p&lt;0.05) shown; dot = estimate, line = 95% CI.</li>
+        <li>Logistic GLM on Startup Nation Central (Finder) rounds, 2015 to 03/2024. Top 5 factors that raise follow-on odds, ranked by significance (all p&lt;0.05); dot = estimate, line = 95% CI.</li>
         <li>Israeli Companies Registrar (data.gov.il), refreshed daily by an automated pipeline.</li>
         <li>Aggregates only. Built end to end with AI tools: data pipeline, model, this page.</li>
         <li>Same pipeline, deal-sourcing view: <a href="../?all">company radar</a>.</li>
@@ -118,6 +118,6 @@
     <span>Sources: Finder (Startup Nation Central) · <a href="https://data.gov.il/dataset/ica_companies" rel="noopener">Companies Registrar</a></span>
   </footer>
 
-  <script src="vintage.js?v=v1"></script>
+  <script src="vintage.js?v=v2"></script>
 </body>
 </html>
