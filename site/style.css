@@ -249,8 +249,8 @@ a.sig:hover { text-decoration: underline; }
 body {
   background:
     radial-gradient(1200px 500px at 80% -10%, rgba(138,206,0,.10), transparent 60%),
-    linear-gradient(rgba(138,206,0,.05) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgba(138,206,0,.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(rgba(138,206,0,.11) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(138,206,0,.11) 1px, transparent 1px) 0 0 / 28px 28px,
     var(--bg);
 }
 .top { background: rgba(6,10,26,.85); backdrop-filter: blur(8px); border-bottom-color: var(--line); }
@@ -272,3 +272,5 @@ body { min-height: 100vh; }
   .verdict.hi, .company { box-shadow: none; }
   .top { backdrop-filter: none; background: var(--surface); }
 }
+html, body { background-attachment: fixed; }
+@media print { html, body { background-attachment: scroll; } }
