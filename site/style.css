@@ -230,3 +230,24 @@ a.sig:hover { text-decoration: underline; }
 .bar .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 99px; background: var(--hi); }
 .bar .base { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .6; }
 .angels-count { font-weight: 600; margin: 4px 0 0; }
+
+/* ---------- print: one company on one A4 page, same look ---------- */
+.print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 10mm 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { font-size: 13px; }
+  body { background: var(--bg); }
+  .top { position: static; box-shadow: none; }
+  .tabs, .pager, .co-nav, .foot, #tab-feed > .intro, .company .cols, .company > p.small { display: none !important; }
+  .print-only { display: block; }
+  .print-link { margin: 6px auto 8px; font-weight: 600; font-size: 13px; }
+  .company { padding: 16px 20px; max-width: none; break-inside: avoid; }
+  .co-head { padding-bottom: 10px; }
+  .co-head h2 { font-size: 24px; }
+  .co-line { font-size: 14px; }
+  .company .block { padding: 10px 0 2px; }
+  .reasons { font-size: 13.5px; line-height: 1.45; }
+  .params { font-size: 12.5px; }
+  .params td { padding: 5px 8px; }
+}
