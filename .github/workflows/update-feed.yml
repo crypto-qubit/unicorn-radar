@@ -17,6 +17,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# One run at a time: two runs pushing the feed at once reject each other.
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
