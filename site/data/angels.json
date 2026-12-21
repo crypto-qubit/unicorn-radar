@@ -36,39 +36,6 @@
    "deals_since_2024": 5,
    "main_sector": "Security and Safety Technologies",
    "sector_lift": 1.23
-  },
-  {
-   "name": "Assaf Rappaport",
-   "early_deals": 6,
-   "progressed": 4,
-   "rate": 0.469,
-   "lift": 1.34,
-   "led": 0,
-   "deals_since_2024": 10,
-   "main_sector": "Security and Safety Technologies",
-   "sector_lift": null
-  },
-  {
-   "name": "Zohar Gilon",
-   "early_deals": 7,
-   "progressed": 4,
-   "rate": 0.441,
-   "lift": 1.26,
-   "led": 0,
-   "deals_since_2024": 2,
-   "main_sector": "Software Applications",
-   "sector_lift": null
-  },
-  {
-   "name": "Doron Alter",
-   "early_deals": 7,
-   "progressed": 4,
-   "rate": 0.441,
-   "lift": 1.26,
-   "led": 0,
-   "deals_since_2024": 3,
-   "main_sector": "Software Applications",
-   "sector_lift": null
   }
  ]
 }

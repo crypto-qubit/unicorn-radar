@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "data" / "angels.json"
-SHOW = 6               # angels on the site
+SHOW = 3               # angels on the site
 MIN_RECENT_DEALS = 2   # still investing: at least this many deals since 2024
 
 
