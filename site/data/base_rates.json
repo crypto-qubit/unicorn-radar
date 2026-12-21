@@ -5,14 +5,6 @@
  "source": "Finder (Startup Nation Central). Aggregates only.",
  "rows": [
   {
-   "key": "amount_missing",
-   "label": "Round amount undisclosed",
-   "odds_ratio": 3.57,
-   "lo": 1.56,
-   "hi": 8.15,
-   "p": 0.0025736870349235314
-  },
-  {
    "key": "accelerator_before",
    "label": "Accelerator before the round",
    "odds_ratio": 2.61,

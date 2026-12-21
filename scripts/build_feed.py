@@ -49,7 +49,6 @@ def update_archive(companies: list[dict]) -> int:
 # odds ratio >= 1.5. (file, coefficient, label)
 UPLIFT = [
     ("coefficients.csv", "accelerator_before", "Accelerator before the round"),
-    ("coefficients_history.csv", "amount_missing", "Round amount undisclosed"),
     ("coefficients.csv", "round_type_SAFE", "SAFE round (vs Pre-Seed)"),
 ]
 MIN_OR, MAX_P = 1.5, 0.05
