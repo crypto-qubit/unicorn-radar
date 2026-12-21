@@ -1,4 +1,6 @@
 "use strict";
+// Scripts run: switch from "all sections stacked" to tabs.
+document.documentElement.classList.remove("nojs");
 // One-page research brief: the model, what it says to look for, the angels I follow.
 
 const $ = (s) => document.querySelector(s);
@@ -69,12 +71,56 @@ function angels(a) {
   }).join("");
 }
 
+/* ---------- tabs ---------- */
+let current = location.hash || "#research";
+function showTab() {
+  const name = current.slice(1) === "companies" ? "companies" : "research";
+  document.querySelectorAll(".tab").forEach((t) => (t.hidden = t.id !== "tab-" + name));
+  document.querySelectorAll(".tabs a").forEach((a) => a.setAttribute("aria-selected", String(a.dataset.tab === name)));
+  window.scrollTo(0, 0);
+}
+// In-page links switch in JS, so tabs also work where links can't be followed.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  current = a.getAttribute("href");
+  try { history.replaceState(null, "", current); } catch {}
+  showTab();
+});
+window.addEventListener("hashchange", () => { current = location.hash || "#research"; showTab(); });
+
+/* ---------- companies to check: founders first ---------- */
+const SIGNAL = { serial: "Serial founder", tech_unit: "Tech unit", "8200": "Tech unit", cyber: "Cyber", ex_vc: "Ex-VC", ex_mnc: "Ex-MNC" };
+function companies(picks) {
+  const two = picks.filter((p) => !p.hidden || p.order).sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).slice(0, 2);
+  const fmt = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  $("#companies").innerHTML = two.map((p) => {
+    const fs = p.founders || [];
+    const known = fs.map((f) => `<div class="fdr">
+        <div class="who">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : esc(f.name)} <span>${esc(f.role || "")}</span></div>
+        <ul>${(f.signals || []).map((g) => `<li><span class="tag">${esc(SIGNAL[g.type] || g.type)}</span>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.detail || "")}</a>` : esc(g.detail || "")}</li>`).join("")}</ul>
+      </div>`).join("");
+    const missing = (p.founders_count || fs.length) - fs.length;
+    return `<section class="panel co">
+      <h3>${esc(p.name)}</h3>
+      <p class="line">${esc(p.one_liner || "")}</p>
+      <div class="meta">${[p.sector, p.incorporated && "Registered " + fmt(p.incorporated), p.city_en].filter(Boolean).map(esc).join(" · ")}</div>
+      ${known}
+      ${missing > 0 ? `<div class="fdr unknown">+ ${missing} more co-founder${missing > 1 ? "s" : ""}, not yet identified in public sources.</div>` : ""}
+    </section>`;
+  }).join("");
+}
+
 (async function main() {
-  const [m, a, feed] = await Promise.all([
+  showTab();
+  const [m, a, feed, picks] = await Promise.all([
     load("../data/market.json", null),
     load("../data/angels.json", {}),
     load("../data/feed.json", {}),
+    load("../data/picks.json", []),
   ]);
+  companies(picks);
   const when = feed.generated_at ? new Date(feed.generated_at) : new Date();
   $("#asof").textContent = when.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   $("#updated").textContent = "Updated " + when.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });

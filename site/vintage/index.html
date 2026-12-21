@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="nojs">
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What predicts a next round · Israeli early-stage model</title>
   <meta name="description" content="A logistic model on Israeli early-stage rounds: what to look for, and the angels I follow.">
-  <link rel="stylesheet" href="../style.css?v=v3">
+  <link rel="stylesheet" href="../style.css?v=v4">
   <style>
     .brief { max-width: 860px; }
     .kicker { font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: var(--accent); margin: 0; }
@@ -32,6 +32,18 @@
     .ang .ast { font-size: 13.5px; margin: 0; }
     .ang .ast b { font-family: var(--mono); color: var(--accent); }
     .ang .links { font-size: 12.5px; margin: 8px 0 0; }
+    .bottom { border-left: 3px solid var(--accent); padding: 8px 14px; margin: 10px 0 4px; background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: 15px; max-width: 780px; }
+    .co { margin-top: 14px; }
+    .co h3 { margin: 0; font-size: 22px; }
+    .co .line { margin: 4px 0 2px; font-size: 15.5px; }
+    .co .meta { color: var(--muted); font-size: 12.5px; }
+    .fdr { border-top: 1px solid var(--line); padding: 12px 0 2px; margin-top: 12px; }
+    .fdr .who { font-size: 16px; font-weight: 700; }
+    .fdr .who span { color: var(--muted); font-weight: 400; font-size: 14px; }
+    .fdr ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; }
+    .fdr li { margin: 3px 0; }
+    .fdr .tag { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; margin-right: 6px; }
+    .fdr.unknown { color: var(--muted); font-size: 14px; }
     .sources { font-size: 13px; color: var(--muted); margin: 10px 0 0; padding-left: 18px; }
     @media (max-width: 720px) {
       .look li { grid-template-columns: 28px 1fr 84px; }
@@ -52,6 +64,7 @@
       .ang { padding: 8px 10px; } .ang h3 { font-size: 13px; } .ang .ast, .ang .sec, .ang .links { font-size: 10.5px; }
       .sources { font-size: 10.5px; }
       .foot { display: none; }
+      .bottom { font-size: 11.5px; padding: 5px 10px; margin: 6px 0 2px; }
       body { min-height: 0; }
       .angels3 { grid-template-columns: repeat(3, 1fr) !important; }
       .look li { grid-template-columns: 26px 1fr 200px 82px !important; }
@@ -69,13 +82,20 @@
           <p class="tagline">Israeli early-stage research · <span id="asof"></span></p>
         </div>
       </div>
+      <nav class="tabs" role="tablist">
+        <a href="#research" role="tab" data-tab="research">Research</a>
+        <a href="#companies" role="tab" data-tab="companies">Companies to check</a>
+      </nav>
     </div>
   </header>
 
   <p class="print-only print-link wrap">Live version: <a href="https://crypto-qubit.github.io/unicorn-radar/vintage/">crypto-qubit.github.io/unicorn-radar/vintage</a></p>
   <main class="wrap brief">
+   <section id="tab-research" class="tab">
     <h2 class="title">What predicts an Israeli startup's next round?</h2>
     <p class="lede">I built a logistic regression model on Israeli early-stage funding data. Below: what it says to look for, and the angels I follow as an early signal.</p>
+
+    <p class="bottom"><b>Bottom line:</b> a next round is predicted mostly by the quality of the first one: its size, its syndicate and who leads it. So I follow the angels whose companies keep raising, and the new companies they could back next (<a href="#companies">2 to check</a>).</p>
 
     <section class="panel">
       <p class="kicker">1 · The model</p>
@@ -102,6 +122,14 @@
       <li>Data: Startup Nation Central (Finder), Israeli rounds 2015 to 03/2024. Aggregates only; code is open.</li>
       <li>Angel rates are adjusted for sample size, so 2 of 2 does not beat 10 of 13.</li>
     </ul>
+   </section>
+
+   <section id="tab-companies" class="tab" hidden>
+    <h2 class="title">Two companies I'd check</h2>
+    <p class="lede">New Israeli tech companies from the Companies Registrar, before any announced round. What makes them worth a call is the founders.</p>
+    <div id="companies"></div>
+    <p class="sub" style="margin-top:12px">When they raise, the model above says what to look for: round size, syndicate, a US investor, a named lead, and whether one of the angels I follow joins.</p>
+   </section>
   </main>
 
   <footer class="wrap foot">
@@ -109,6 +137,6 @@
     <span>Same data, deal-sourcing view: <a href="../?all">company radar</a></span>
   </footer>
 
-  <script src="vintage.js?v=v3"></script>
+  <script src="vintage.js?v=v4"></script>
 </body>
 </html>
