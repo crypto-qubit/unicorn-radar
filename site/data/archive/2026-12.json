@@ -16236,5 +16236,720 @@
   ],
   "category": "",
   "physical": false
+ },
+ {
+  "number": 517452603,
+  "name_he": "קאמלוגיק סיליקון בע\"מ",
+  "name_en": "CAMELOGIC SILICON LTD",
+  "incorporated": "2026-12-23",
+  "city": "גבעתיים",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: גבעתיים"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452611,
+  "name_he": "גלאור מניבים בע\"מ",
+  "name_en": "GALOR MANIVIM LTD",
+  "incorporated": "2026-12-23",
+  "city": "שובה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 40,
+  "why": [
+   "שם מותג קצר"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452629,
+  "name_he": "חכמה טבעית טכנולוגויות בע\"מ",
+  "name_en": "NATURAL WISDOM TECHNOLOGIES LTD",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 95,
+  "why": [
+   "מילת טכנולוגיה: TECHNOLOGIES",
+   "שם מותג קצר",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "תוכנה וטכנולוגיה",
+  "physical": false
+ },
+ {
+  "number": 517452637,
+  "name_he": "אלעד מדינה בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "רמת גן",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 15,
+  "why": [
+   "אין שם באנגלית",
+   "עיר טכנולוגית: רמת גן"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452645,
+  "name_he": "אורמש ניהול בע\"מ",
+  "name_en": "ORMASH MANAGEMENT LTD",
+  "incorporated": "2026-12-23",
+  "city": "קדימה-צורן",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 10,
+  "why": [
+   "נשמע כמו עסק מסורתי: MANAGEMENT",
+   "שם מותג קצר"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452652,
+  "name_he": "איי פי פרטנרס 2 אס.פי.איי (ג'י.פי) בע\"מ",
+  "name_en": "AP PARTNERS II SPA (G.P.) LTD",
+  "incorporated": "2026-12-23",
+  "city": "פתח תקווה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: PARTNERS",
+   "ראשי תיבות או שנה בשם",
+   "עיר טכנולוגית: פתח תקווה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452660,
+  "name_he": "ג'ושוע ומשה נכסים ופיננסים (2026) בע\"מ",
+  "name_en": "JOSHUA & MOSHE PROPERTY & FINANCE (2026) LTD",
+  "incorporated": "2026-12-23",
+  "city": "רמלה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: PROPERTY",
+   "ראשי תיבות או שנה בשם"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452678,
+  "name_he": "מ.א. גונטמכר הילל-טבול סיעוד ושירותים בע\"מ",
+  "name_en": "M.A. GONTMACHER HILLEL-TABUL SIUD VESHERUTIM LTD",
+  "incorporated": "2026-12-23",
+  "city": "אשדוד",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: שירותי",
+   "ראשי תיבות או שנה בשם"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452686,
+  "name_he": "סי. ג'י. סי מ.ת. מחשבים ותקשורת בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "אשקלון",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452694,
+  "name_he": "אבו נדלן והשקעות גלילות בע\"מ",
+  "name_en": "ABOU REAL ESTATE &INVESTMENT GLILOT LTD",
+  "incorporated": "2026-12-23",
+  "city": "אשדוד",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: REAL ESTATE, INVESTMENT, נדל"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452702,
+  "name_he": "לוטם שי נכסים בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "שדמות מחולה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452710,
+  "name_he": "ע. עולונוף חברה להחזקת נכסי נאמנות בע\"מ",
+  "name_en": "E. OLANOFF TRUST HOLDING COMPANY LTD",
+  "incorporated": "2026-12-23",
+  "city": "ירושלים",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: HOLDING",
+   "עיר טכנולוגית: ירושלים"
+  ],
+  "category": "סייבר ואבטחה",
+  "physical": false
+ },
+ {
+  "number": 517452728,
+  "name_he": "טוליפ פאנד שותף כללי בע\"מ",
+  "name_en": "TULIP FUND GENERAL PARTNER LTD",
+  "incorporated": "2026-12-23",
+  "city": "רמת גן",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: FUND",
+   "עיר טכנולוגית: רמת גן"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452736,
+  "name_he": "סגול ש.ג. גוזלי בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "כרמיאל",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452744,
+  "name_he": "תאורה אדריכלית אלירן בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "בית שמש",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452751,
+  "name_he": "מייד ביי דייוידס בע\"מ",
+  "name_en": "MADE BY DAVIDS LTD",
+  "incorporated": "2026-12-23",
+  "city": "נתניה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: נתניה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452769,
+  "name_he": "ינאי עוגן אחזקות 18 בע\"מ",
+  "name_en": "YANNAY OGEN HOLDINGS 18 LTD",
+  "incorporated": "2026-12-23",
+  "city": "כפר סבא",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: HOLDINGS, אחזקות",
+   "עיר טכנולוגית: כפר סבא"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452777,
+  "name_he": "קופי לאב אינטרנשיונאל בע\"מ",
+  "name_en": "COFFEE LAB INTERNATIONAL LTD",
+  "incorporated": "2026-12-23",
+  "city": "ירושלים",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 65,
+  "why": [
+   "מילת טכנולוגיה: LAB",
+   "נשמע כמו עסק מסורתי: COFFEE",
+   "שם מותג קצר",
+   "עיר טכנולוגית: ירושלים"
+  ],
+  "category": "תוכנה וטכנולוגיה",
+  "physical": false
+ },
+ {
+  "number": 517452785,
+  "name_he": "מ.נ אקסיס בנייה וניהול פרוייקטים בע\"מ",
+  "name_en": "M.N. ACCESS CONSTRUCTION & PROJECT MANAGEMENT LTD",
+  "incorporated": "2026-12-23",
+  "city": "נצרת",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: CONSTRUCTION, MANAGEMENT, בנייה",
+   "ראשי תיבות או שנה בשם"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452793,
+  "name_he": "א.מ דיין גרופ בע\"מ",
+  "name_en": "A.M DAYAN GROUP LTD",
+  "incorporated": "2026-12-23",
+  "city": "נתניה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 20,
+  "why": [
+   "נשמע כמו עסק מסורתי: GROUP",
+   "שם מותג קצר",
+   "עיר טכנולוגית: נתניה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452801,
+  "name_he": "ק.מ.א אלאחמד קאסם בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "יפיע",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452819,
+  "name_he": "נילית פחמן בע\"מ",
+  "name_en": "NILIT CARBON LTD",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452827,
+  "name_he": "פוזיטרון איי אי ישראל בע\"מ",
+  "name_en": "POSITRON AI ISRAEL LTD",
+  "incorporated": "2026-12-23",
+  "city": "גבעתיים",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 95,
+  "why": [
+   "מילת טכנולוגיה: AI",
+   "שם מותג קצר",
+   "עיר טכנולוגית: גבעתיים"
+  ],
+  "category": "AI",
+  "physical": false
+ },
+ {
+  "number": 517452835,
+  "name_he": "קרו גלובלינק בע\"מ",
+  "name_en": "KERO GLOBALINK LTD",
+  "incorporated": "2026-12-23",
+  "city": "רחובות",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: רחובות"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452843,
+  "name_he": "החומוסאים מזון וזכיינות בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "ראש העין",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "אין שם באנגלית",
+   "נשמע כמו עסק מסורתי: מזון",
+   "עיר טכנולוגית: ראש העין"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452850,
+  "name_he": "שרבלזטה אי. אל בע\"מ",
+  "name_en": "CHERBELZTA IL LTD",
+  "incorporated": "2026-12-23",
+  "city": "אפרת",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 40,
+  "why": [
+   "שם מותג קצר"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452868,
+  "name_he": "ארן דיפנס ספין בע\"מ",
+  "name_en": "ARAN DEFENSE SPIN LTD",
+  "incorporated": "2026-12-23",
+  "city": "רעננה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: רעננה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452876,
+  "name_he": "ליב ריזורט בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "בית יוסף",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452884,
+  "name_he": "צברי את אמר נדל\"ן ויזמות בע\"מ",
+  "name_en": "TZABARI & AMAR REAL ESTATE AND ENTREPRENEURSHIP LTD",
+  "incorporated": "2026-12-23",
+  "city": "ראשון לציון",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: REAL ESTATE, נדל, יזמות"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452892,
+  "name_he": "סילה מערכות מים בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 15,
+  "why": [
+   "אין שם באנגלית",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452900,
+  "name_he": "יזמות ואחזקות גבעת האורנים בע\"מ",
+  "name_en": "ENTRE. & HOLDINGS GIVAT HORANIM LTD",
+  "incorporated": "2026-12-23",
+  "city": "מודיעין-מכבים-רעות",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: HOLDINGS, אחזקות, יזמות",
+   "עיר טכנולוגית: מודיעין-מכבים-רעות"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452918,
+  "name_he": "נוצץ מעטפת שירות שלמה בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "ג'סר א-זרקא",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452926,
+  "name_he": "שלושה בונים הרצל 16 פתח תקווה בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "פתח תקווה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 15,
+  "why": [
+   "אין שם באנגלית",
+   "עיר טכנולוגית: פתח תקווה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452934,
+  "name_he": "אלנדר נווה אחזקה בע\"מ",
+  "name_en": "ALENDER NAVEH HOLDING LTD",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 20,
+  "why": [
+   "נשמע כמו עסק מסורתי: HOLDING",
+   "שם מותג קצר",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452942,
+  "name_he": "עמאר לבנייה וליבוא אבן בע\"מ",
+  "name_en": "AMAR CONSTRUCTION & STONE IMPORT LTD",
+  "incorporated": "2026-12-23",
+  "city": "מעלות-תרשיחא",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: CONSTRUCTION, IMPORT, בנייה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452959,
+  "name_he": "הבלאגן של עידן 2026 בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "עפולה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 5,
+  "why": [
+   "אין שם באנגלית"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452967,
+  "name_he": "ניורוגליף בע\"מ",
+  "name_en": "NEUROGLYPH LTD",
+  "incorporated": "2026-12-23",
+  "city": "קיסריה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 95,
+  "why": [
+   "מילת טכנולוגיה: NEUROGLYPH",
+   "שם מותג קצר",
+   "עיר טכנולוגית: קיסריה"
+  ],
+  "category": "בריאות וביו",
+  "physical": false
+ },
+ {
+  "number": 517452975,
+  "name_he": "וארן וירטואל ארנה בע\"מ",
+  "name_en": "VARAN VIRTUAL ARENA LTD",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452983,
+  "name_he": "סילבר ג.י. החזקות פיננסיות בע\"מ",
+  "name_en": "SILVER G.I. FINANCIAL HOLDINGS LTD",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: HOLDINGS",
+   "ראשי תיבות או שנה בשם",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517452991,
+  "name_he": "קריבו ספין 2026 בע\"מ",
+  "name_en": "CARIBOU SPIN 2026 LTD",
+  "incorporated": "2026-12-23",
+  "city": "רעננה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 15,
+  "why": [
+   "ראשי תיבות או שנה בשם",
+   "עיר טכנולוגית: רעננה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517453007,
+  "name_he": "אומה פתרונות צריכה בע\"מ",
+  "name_en": "",
+  "incorporated": "2026-12-23",
+  "city": "תל אביב - יפו",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 15,
+  "why": [
+   "אין שם באנגלית",
+   "עיר טכנולוגית: תל אביב - יפו"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517453015,
+  "name_he": "א.ב בניה בגלגל 52 בע\"מ",
+  "name_en": "52 AB BNIYA BAGALGAL LTD",
+  "incorporated": "2026-12-23",
+  "city": "בני ברק",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 0,
+  "why": [
+   "נשמע כמו עסק מסורתי: בניה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517453023,
+  "name_he": "מנטלוקס בע\"מ",
+  "name_en": "MANTELLOX LTD",
+  "incorporated": "2026-12-23",
+  "city": "הרצליה",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 50,
+  "why": [
+   "שם מותג קצר",
+   "עיר טכנולוגית: הרצליה"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517453031,
+  "name_he": "זרקומט יזמות בע\"מ",
+  "name_en": "ZARKOMET YAZAMUT LTD",
+  "incorporated": "2026-12-23",
+  "city": "אשקלון",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 10,
+  "why": [
+   "נשמע כמו עסק מסורתי: יזמות",
+   "שם מותג קצר"
+  ],
+  "category": "",
+  "physical": false
+ },
+ {
+  "number": 517453049,
+  "name_he": "א.ה ידי אומן 97 בע\"מ",
+  "name_en": "A.H ARTISTIC HANDS 97 LTD",
+  "incorporated": "2026-12-23",
+  "city": "ירושלים",
+  "type": "ישראלית חברה פרטית",
+  "status": "פעילה",
+  "tech_score": 30,
+  "why": [
+   "עיר טכנולוגית: ירושלים"
+  ],
+  "category": "",
+  "physical": false
  }
 ]
